@@ -12,16 +12,16 @@ The prepared environment, runtime, Qwen3.5-0.8B and SmolLM2 weights are already 
 python -m venv .venv-rag
 .venv-rag/bin/pip install -r requirements/requirements-rag.txt
 bash scripts/build_llama.sh
-.venv-rag/bin/python prepare_llm_model.py --preset qwen3.5-0.8b
+.venv-rag/bin/python -m scripts.inference.prepare_llm_model --preset qwen3.5-0.8b
 ```
 
 The runtime script builds a pinned llama.cpp commit with CPU inference. It does not install system dependencies; install CMake, Git and a C++ compiler first. The model helper pins repository revisions, records GGUF SHA-256/size, and uses the presets in `configs/llms.json`. Quantizations are community conversions of the chosen models; their provenance is recorded. All five presets use Q4_K_M. A filename check is not proof that a model fits or performs well on a phone.
 
 ```bash
-.venv-rag/bin/python llm_controller.py list-models
-.venv-rag/bin/python llm_controller.py ask 'Qual é a função da ONU em uma rede GPON?'
-.venv-rag/bin/python llm_controller.py ask 'Quais recursos de VLAN a HG6145F suporta?'
-.venv-rag/bin/python llm_controller.py chat
+.venv-rag/bin/python -m scripts.inference.llm_controller list-models
+.venv-rag/bin/python -m scripts.inference.llm_controller ask 'Qual é a função da ONU em uma rede GPON?'
+.venv-rag/bin/python -m scripts.inference.llm_controller ask 'Quais recursos de VLAN a HG6145F suporta?'
+.venv-rag/bin/python -m scripts.inference.llm_controller chat
 ```
 
 Qwen3.5-0.8B is the default generative model. To test the smallest baseline, add `--llm smollm2-360m`. Preset selection chooses the LLM for the experiment, not the technician's equipment. `chat` is a terminal loop of independent questions for now; it has no conversational memory. If asked to clarify a model, restate the question with the model in its text. `/sair` exits.
@@ -33,10 +33,10 @@ The controller owns and stops its local server. It refuses to replace an existin
 Download only the presets you intend to test. Gemma E2B/E4B files are several GB; the E4B can exceed available RAM on these phones once the OS, retrieval encoder and context memory are included. Record load failures rather than silently changing quantization for one model.
 
 ```bash
-.venv-rag/bin/python prepare_llm_model.py --preset gemma4-e2b
-.venv-rag/bin/python prepare_llm_model.py --preset gemma4-e4b
-.venv-rag/bin/python prepare_llm_model.py --preset qwen3.5-2b
-.venv-rag/bin/python prepare_llm_model.py --preset smollm2-360m
+.venv-rag/bin/python -m scripts.inference.prepare_llm_model --preset gemma4-e2b
+.venv-rag/bin/python -m scripts.inference.prepare_llm_model --preset gemma4-e4b
+.venv-rag/bin/python -m scripts.inference.prepare_llm_model --preset qwen3.5-2b
+.venv-rag/bin/python -m scripts.inference.prepare_llm_model --preset smollm2-360m
 ```
 
 `--check-all` checks filenames/revisions without downloading weights. The initial automated validation covers actual generation with Qwen3.5-0.8B and SmolLM2 on this computer. It does not establish phone compatibility or answer accuracy for all five models.
@@ -48,7 +48,7 @@ The first prototype uses Termux + a Debian ARM64 PRoot environment so the existi
 On the computer, create a package containing code, index, query encoder and the selected GGUF:
 
 ```bash
-.venv-rag/bin/python mobile_tools.py pack
+.venv-rag/bin/python -m scripts.mobile.mobile_tools pack
 adb devices -l
 adb -s PHONE_SERIAL push data/mobile/portable-network-llm.tar.gz /sdcard/Download/
 ```
@@ -58,7 +58,7 @@ The default package contains Qwen3.5-0.8B. Use `--llms qwen3.5-0.8b,smollm2-360m
 Use `--all-llms` to pack every preset in `configs/llms.json`. Prepare the weights first and check available storage on the computer and phone before packaging and extracting.
 
 ```bash
-.venv-rag/bin/python mobile_tools.py pack --all-llms \
+.venv-rag/bin/python -m scripts.mobile.mobile_tools pack --all-llms \
   --output data/mobile/portable-network-llm-all.tar.gz
 ```
 
@@ -80,7 +80,7 @@ cd /root
 tar -xzf /mnt/download/portable-network-llm.tar.gz
 cd portable-network-llm
 bash scripts/setup_phone_debian.sh
-.venv-rag/bin/python llm_controller.py ask 'Qual é a função da ONU em uma rede GPON?' --run-label s20-proot
+.venv-rag/bin/python -m scripts.inference.llm_controller ask 'Qual é a função da ONU em uma rede GPON?' --run-label s20-proot
 ```
 
 Use `--run-label s20-proot` on the other phone. Initial setup needs internet for Debian packages, Python dependencies and pinned llama.cpp source. After setup, model, encoder and index are local: questions do not require internet or the computer. Do not rebuild the index on the phone; use the packaged frozen index. Compile the runtime on each phone rather than reusing binaries built for newer ARM instruction sets.
@@ -91,10 +91,10 @@ The server listens on `127.0.0.1`. The Python CLI runs inside Termux and Debian 
 
 Os conjuntos [amplo](../input_sources/questions_broad.csv) e [específico](../input_sources/questions_specific.csv) têm 50 perguntas cada. Os campos `esperado_completude`, `resposta_ideal` e `citacoes_pdf` ficam em `gold` no JSONL. Na matriz do TCC, o modelo-alvo orienta a busca com RAG e o gerador recebe o enunciado e os blocos recuperados.
 
-1. No computador, confirme que o índice corresponde aos PDFs que serão usados. Se o acervo mudou, reconstrua com `.venv-rag/bin/python rag_pipeline.py build`. Prepare os modelos escolhidos e empacote o mesmo índice e os dois CSVs para cada telefone.
+1. No computador, confirme que o índice corresponde aos PDFs que serão usados. Se o acervo mudou, reconstrua com `.venv-rag/bin/python -m scripts.rag.rag_pipeline build`. Prepare os modelos escolhidos e empacote o mesmo índice e os dois CSVs para cada telefone.
 
    ```bash
-   .venv-rag/bin/python mobile_tools.py pack --all-llms \
+   .venv-rag/bin/python -m scripts.mobile.mobile_tools pack --all-llms \
      --output data/mobile/portable-network-llm-full-test.tar.gz
    adb devices -l
    adb -s PHONE_SERIAL push data/mobile/portable-network-llm-full-test.tar.gz \
@@ -104,7 +104,7 @@ Os conjuntos [amplo](../input_sources/questions_broad.csv) e [específico](../in
 2. No Termux, siga a instalação do Debian acima. Dentro do Debian, extraia o pacote, execute `bash scripts/setup_phone_debian.sh` na raiz do projeto e rode uma pergunta de conferência. Depois da instalação, o experimento pode rodar offline.
 
    ```bash
-   .venv-rag/bin/python llm_controller.py ask 'O que indica o LED PON piscando na ONU 110 Intelbras?' \
+   .venv-rag/bin/python -m scripts.inference.llm_controller ask 'O que indica o LED PON piscando na ONU 110 Intelbras?' \
      --llm qwen3.5-0.8b --run-label s20-proot-smoke
    ```
 
@@ -114,10 +114,10 @@ Os conjuntos [amplo](../input_sources/questions_broad.csv) e [específico](../in
    PHONE_LABEL=s26-proot
    common=(--run-label "$PHONE_LABEL" --repeats 1 --warmup 1 --threads 4 \
      --context 4096 --max-tokens 384 --seed 42)
-   .venv-rag/bin/python run_experiment.py "${common[@]}" --no-rag \
+   .venv-rag/bin/python -m scripts.evaluation.run_experiment "${common[@]}" --no-rag \
      --output "data/runs/${PHONE_LABEL}/no-rag"
    for k in 1 3; do
-     .venv-rag/bin/python run_experiment.py "${common[@]}" --top-k "$k" \
+     .venv-rag/bin/python -m scripts.evaluation.run_experiment "${common[@]}" --top-k "$k" \
        --filter-rag-by-equipment-model --output "data/runs/${PHONE_LABEL}/rag-k${k}"
    done
    ```
@@ -127,7 +127,7 @@ Os conjuntos [amplo](../input_sources/questions_broad.csv) e [específico](../in
 4. Resuma os JSONL de respostas e copie os resultados para o armazenamento compartilhado. O resumo separa aparelho, modelo, condição RAG e conjunto de perguntas.
 
    ```bash
-   .venv-rag/bin/python summarize_runs.py "data/runs/${PHONE_LABEL}"/{no-rag,rag-k1,rag-k3}/questions_*/*.jsonl \
+   .venv-rag/bin/python -m scripts.evaluation.summarize_runs "data/runs/${PHONE_LABEL}"/{no-rag,rag-k1,rag-k3}/questions_*/*.jsonl \
      --csv "data/runs/${PHONE_LABEL}/summary.csv"
    tar -czf "/mnt/download/${PHONE_LABEL}-results.tar.gz" -C data/runs "$PHONE_LABEL"
    ```
@@ -138,12 +138,12 @@ Os conjuntos [amplo](../input_sources/questions_broad.csv) e [específico](../in
 
 O runner usa os dois CSVs por padrão. Para selecionar um conjunto ou arquivos próprios, passe `--questions` uma vez por arquivo. CSV, JSON e JSONL com `id` e `question` (ou `pergunta`) continuam disponíveis. Use `examples/questions.jsonl` para uma demonstração rápida.
 
-Use `--include-equipment-model` para incluir `modelo_alvo` explicitamente no prompt, inclusive com `--no-rag`. Use `--filter-rag-by-equipment-model` para priorizar manuais cadastrados com esse modelo no índice. Os dois flags funcionam separadamente e podem ser combinados em `run_experiment.py` ou `llm_controller.py benchmark`.
+Use `--include-equipment-model` para incluir `modelo_alvo` explicitamente no prompt, inclusive com `--no-rag`. Use `--filter-rag-by-equipment-model` para priorizar manuais cadastrados com esse modelo no índice. Os dois flags funcionam separadamente e podem ser combinados em `scripts/evaluation/run_experiment.py` ou `llm_controller.py benchmark`.
 
 O filtro procura modelos cadastrados no índice após normalizar pontuação e espaços. Em perguntas de comparação, valores separados por ` / ` são pesquisados individualmente. Quando há um só modelo-alvo com evidência e outro equipamento, como a OLT, é mencionado na pergunta, a busca pode reservar uma vaga para ele se `--top-k` for maior que 1. Se o campo estiver vazio ou nenhum modelo-alvo retornar passagens, o controlador usa a busca padrão. Os parâmetros aparecem no resumo, e o JSONL registra os modelos-alvo encontrados na busca em `metrics.rag_target_model_applied`.
 
 ```bash
-.venv-rag/bin/python run_experiment.py --llms qwen3.5-0.8b,smollm2-360m \
+.venv-rag/bin/python -m scripts.evaluation.run_experiment --llms qwen3.5-0.8b,smollm2-360m \
   --run-label s20-proot --include-equipment-model --filter-rag-by-equipment-model \
   --output data/runs/s20-proot/rag-with-equipment-filter
 ```
@@ -153,7 +153,7 @@ The encoder and LLM remain loaded for the batch. Warm-ups are marked and exclude
 For prepared models, sequential orchestration is available:
 
 ```bash
-.venv-rag/bin/python run_experiment.py \
+.venv-rag/bin/python -m scripts.evaluation.run_experiment \
   --questions examples/questions.jsonl --llms qwen3.5-0.8b,smollm2-360m \
   --run-label s20-proot --repeats 3 --model-cooldown 30
 ```
@@ -161,7 +161,7 @@ For prepared models, sequential orchestration is available:
 Use your final test file and `--llms all` once all weights are present. Missing models and runtime/load failures are recorded; the runner does not download them or count them as successful comparisons. `--no-rag` supplies a separate baseline. Evidence packing can differ across tokenizers when a context limit is reached: compare logged evidence and use a common smaller `--top-k` or larger feasible context if identical evidence is required.
 
 ```bash
-.venv-rag/bin/python summarize_runs.py data/runs/s20-qwen.jsonl --csv data/runs/summary.csv
+.venv-rag/bin/python -m scripts.evaluation.summarize_runs data/runs/s20-qwen.jsonl --csv data/runs/summary.csv
 ```
 
 Every successful request records question, raw/display answer, evidence, source IDs, prompt, generation settings, model/runtime/index hashes, device metadata and metrics. `status=ok` means the request completed, not that the answer is correct. Accuracy stays empty until you grade the answers. Citation-ID validity is not semantic factuality. Output-cap hits are flagged; do not score a cut-off answer as a complete procedure.
@@ -194,7 +194,7 @@ On the computer:
 
 ```bash
 adb -s PHONE_SERIAL forward tcp:8080 tcp:8080
-.venv-rag/bin/python llm_controller.py ask 'Qual é a função da ONU?' \
+.venv-rag/bin/python -m scripts.inference.llm_controller ask 'Qual é a função da ONU?' \
   --server-url http://127.0.0.1:8080 --adb-serial PHONE_SERIAL --run-label s20-assisted
 ```
 
@@ -205,13 +205,13 @@ The logs explicitly label this `pc-retrieval-phone-llm`. Best-effort ADB sensor 
 Use the updated summary script to export exactly `question,answer`, retaining answer text and citation footers:
 
 ```bash
-.venv-rag/bin/python summarize_runs.py data/runs/s20-qwen.jsonl \
+.venv-rag/bin/python -m scripts.evaluation.summarize_runs data/runs/s20-qwen.jsonl \
   --qa-csv data/runs/s20-qwen-questions-answers.csv
 ```
 
 Warm-ups and failed requests are excluded. Rows are sorted by question ID and repetition. Repeated measured runs are retained; add `--qa-repeat 0` for only the first measured repetition. Separate model/RAG experiments should use separate files because this export intentionally has only two columns. The CSV uses UTF-8 with BOM for accents in spreadsheet applications and quotes multiline answers correctly. Original logs remain unchanged.
 
-If using an older mobile package, copy the updated `summarize_runs.py` to the phone project first; it does not require updating models or rebuilding the index.
+You can also summarize the phone logs on the computer after copying them from the device.
 
 ## Missing energy readings in PRoot
 

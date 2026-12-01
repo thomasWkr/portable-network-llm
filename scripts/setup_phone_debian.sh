@@ -16,4 +16,4 @@ cd "$RAG_PROJECT_DIR"
 python3 -m venv .venv-rag
 .venv-rag/bin/pip install -r requirements/requirements-rag.txt
 bash scripts/build_llama.sh
-.venv-rag/bin/python llm_controller.py list-models
+.venv-rag/bin/python -m scripts.inference.llm_controller list-models

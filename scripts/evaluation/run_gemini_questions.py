@@ -7,7 +7,7 @@ import sys
 import time
 from pathlib import Path
 
-from llm_controller import DEFAULT_QUESTION_FILES, append_record, make_messages, read_questions
+from scripts.inference.llm_controller import DEFAULT_QUESTION_FILES, append_record, make_messages, read_questions
 
 
 def run_questions(client, model, max_tokens, batches, output):

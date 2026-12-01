@@ -7,7 +7,7 @@ import subprocess
 import sys
 import time
 
-from llm_controller import DEFAULT_QUESTION_FILES, append_record, read_questions, utc_now
+from scripts.inference.llm_controller import DEFAULT_QUESTION_FILES, append_record, read_questions, utc_now
 
 
 def main():
@@ -66,7 +66,7 @@ def main():
             info.update(status='missing_model', path=str(model_path))
             failures += 1
         else:
-            command = [sys.executable, 'llm_controller.py', 'benchmark', '--llm', model,
+            command = [sys.executable, '-m', 'scripts.inference.llm_controller', 'benchmark', '--llm', model,
                        '--questions', str(questions), '--config', args.config, '--model-dir', args.model_dir,
                        '--server-bin', args.server_bin, '--run-label', args.run_label, '--log', str(log),
                        '--repeats', str(args.repeats), '--warmup', str(args.warmup), '--seed', str(args.seed),

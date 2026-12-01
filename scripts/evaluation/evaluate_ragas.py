@@ -10,8 +10,8 @@ from pathlib import Path
 import statistics
 import sys
 
-from llm_controller import read_questions
-from summarize_runs import successful_answers
+from scripts.inference.llm_controller import read_questions
+from scripts.evaluation.summarize_runs import successful_answers
 
 
 METRIC_FIELDS = {

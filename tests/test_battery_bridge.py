@@ -6,8 +6,8 @@ import time
 import unittest
 from unittest.mock import patch
 
-from mobile_telemetry import Telemetry
-from termux_battery_bridge import collect, save
+from scripts.mobile.mobile_telemetry import Telemetry
+from scripts.mobile.termux_battery_bridge import collect, save
 
 
 def sample(t, battery):
@@ -20,12 +20,12 @@ class BatteryBridgeTests(unittest.TestCase):
         payload = {'current': -500000, 'voltage': 4000, 'status': 'DISCHARGING'}
         fresh = json.dumps({'timestamp': time.time(), 'payload': payload, 'error': None})
         error = OSError(errno.EIO, 'Input/output error')
-        with patch('mobile_telemetry.time.sleep'), patch(
-                'mobile_telemetry.Path.read_text', side_effect=[error, fresh]) as read:
+        with patch('scripts.mobile.mobile_telemetry.time.sleep'), patch(
+                'scripts.mobile.mobile_telemetry.Path.read_text', side_effect=[error, fresh]) as read:
             self.assertEqual(telemetry.battery()['current_now'], -500000)
             self.assertEqual(read.call_count, 2)
-        with patch('mobile_telemetry.time.sleep'), patch(
-                'mobile_telemetry.Path.read_text', side_effect=error) as read:
+        with patch('scripts.mobile.mobile_telemetry.time.sleep'), patch(
+                'scripts.mobile.mobile_telemetry.Path.read_text', side_effect=error) as read:
             self.assertIn('Input/output error', telemetry.battery()['_error'])
             self.assertEqual(read.call_count, 3)
 
@@ -35,7 +35,7 @@ class BatteryBridgeTests(unittest.TestCase):
         result = telemetry.result()
         self.assertIsNone(result['energy_joules_estimate'])
         self.assertIn('status unavailable', result['energy_unavailable_reason'])
-        with patch('mobile_telemetry.Path.read_text', side_effect=PermissionError('denied')):
+        with patch('scripts.mobile.mobile_telemetry.Path.read_text', side_effect=PermissionError('denied')):
             battery = telemetry.battery()
         self.assertIn('PermissionError', battery['_error'])
         self.assertIn('inaccessible', battery['_error'])
@@ -84,7 +84,7 @@ class BatteryBridgeTests(unittest.TestCase):
         self.assertIn('External power', telemetry.result()['energy_unavailable_reason'])
 
     def test_collector_errors_are_explicit_instead_of_reusing_old_data(self):
-        with patch('termux_battery_bridge.subprocess.run', side_effect=FileNotFoundError('missing helper')):
+        with patch('scripts.mobile.termux_battery_bridge.subprocess.run', side_effect=FileNotFoundError('missing helper')):
             reading = collect()
         self.assertEqual(reading['payload'], {})
         self.assertIn('FileNotFoundError', reading['error'])

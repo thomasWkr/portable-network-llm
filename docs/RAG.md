@@ -9,8 +9,8 @@ Run from the repository root. Poppler's `pdftotext` must be installed (on Debian
 ```bash
 python -m venv .venv-rag
 .venv-rag/bin/pip install -r requirements/requirements-rag.txt
-.venv-rag/bin/python prepare_rag_model.py
-.venv-rag/bin/python rag_pipeline.py build
+.venv-rag/bin/python -m scripts.rag.prepare_rag_model
+.venv-rag/bin/python -m scripts.rag.rag_pipeline build
 ```
 
 Only model preparation and dependency installation require internet. The model download is pinned to an official Hugging Face revision. Extraction, embeddings, and queries run locally without remote embedding services or a GPU. Model preparation downloads the ONNX encoder and tokenizer; it does not download any of the five generative LLMs.
@@ -35,15 +35,15 @@ Manufacturer/model associations come from the download report, supplemented by e
 ## Query examples
 
 ```bash
-.venv-rag/bin/python rag_pipeline.py query 'Qual é a função da ONU em uma rede GPON?'
+.venv-rag/bin/python -m scripts.rag.rag_pipeline query 'Qual é a função da ONU em uma rede GPON?'
 
-.venv-rag/bin/python rag_pipeline.py query \
+.venv-rag/bin/python -m scripts.rag.rag_pipeline query \
   'Como configurar uma VLAN?' --source equipment --manufacturer Intelbras
 
-.venv-rag/bin/python rag_pipeline.py query \
+.venv-rag/bin/python -m scripts.rag.rag_pipeline query \
   'Como configurar o equipamento?' --model HG6145F --manufacturer "Wuhan FiberHome"
 
-.venv-rag/bin/python rag_pipeline.py query \
+.venv-rag/bin/python -m scripts.rag.rag_pipeline query \
   'Como funciona o orçamento de potência óptica?' --source network --json
 ```
 
@@ -114,7 +114,7 @@ The final TCC used a local Qwen3.5-9B Q4_K_M judge. Download the [pinned GGUF fr
 Pass the loopback endpoint to the evaluator. The OpenAI client requires a key value, and this local server accepts a placeholder.
 
 ```bash
-OPENAI_API_KEY=local .venv-eval/bin/python evaluate_ragas.py \
+OPENAI_API_KEY=local .venv-eval/bin/python -m scripts.evaluation.evaluate_ragas \
   path/to/rag-run.jsonl path/to/no-rag-run.jsonl \
   --questions input_sources/questions_broad.csv \
   --questions input_sources/questions_specific.csv \

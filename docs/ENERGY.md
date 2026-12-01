@@ -20,7 +20,7 @@ In the phone's native Termux terminal:
 proot-distro login tcc --bind "$HOME/storage/downloads:/mnt/download"
 cd /root/portable-network-llm
 tar -xzf /mnt/download/energy-update.tar.gz --strip-components=1
-cp termux_battery_bridge.py /mnt/download/
+cp scripts/mobile/termux_battery_bridge.py /mnt/download/
 exit
 ```
 
@@ -60,7 +60,7 @@ Open another Termux session and enter Debian:
 ```bash
 proot-distro login tcc --bind "$HOME/storage/downloads:/mnt/download"
 cd /root/portable-network-llm
-.venv-rag/bin/python mobile_telemetry.py \
+.venv-rag/bin/python -m scripts.mobile.mobile_telemetry \
   --battery-file /mnt/download/battery.json --seconds 3
 ```
 
@@ -71,14 +71,14 @@ Check `energy_joules_estimate`, `energy_unavailable_reason`, `battery_backend`, 
 In Debian, while the native collector remains running:
 
 ```bash
-.venv-rag/bin/python llm_controller.py benchmark \
+.venv-rag/bin/python -m scripts.inference.llm_controller benchmark \
   --questions input_sources/questions_specific.csv --llm qwen3.5-0.8b \
   --repeats 1 --warmup 1 --run-label s20-proot-energy \
   --battery-file /mnt/download/battery.json \
   --log data/runs/s20-qwen-energy.jsonl
 ```
 
-The same `--battery-file` flag works for `ask`, `chat`, and `run_experiment.py`. Use `--no-rag` for the matching no-RAG condition and a separate result file.
+The same `--battery-file` flag works for `ask`, `chat`, and `scripts/evaluation/run_experiment.py`. Use `--no-rag` for the matching no-RAG condition and a separate result file.
 
 The bridge uses a default maximum reading age of five seconds (`--battery-max-age` controls it in the controller). A request needs at least two distinct collector readings. Repeated polling of one snapshot is not treated as multiple independent measurements. Very short requests may therefore have no energy estimate.
 

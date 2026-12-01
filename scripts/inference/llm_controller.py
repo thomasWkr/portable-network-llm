@@ -18,7 +18,7 @@ import time
 import urllib.error
 import urllib.request
 
-from mobile_telemetry import Telemetry, device_info
+from scripts.mobile.mobile_telemetry import Telemetry, device_info
 
 LOG = logging.getLogger('controller')
 PROMPT_VERSION = 'technician-pt-v1'
@@ -153,12 +153,12 @@ def sse_events(lines):
 
 class ServerProcess:
     def __init__(self, binary, gguf, alias, context, threads, port, log_dir):
-        from rag_pipeline import digest_file
+        from scripts.rag.rag_pipeline import digest_file
         self.binary, self.gguf = Path(binary), Path(gguf)
         if not self.binary.is_file():
             raise ValueError(f'llama-server not found: {binary}; see docs/MOBILE.md')
         if not self.gguf.is_file():
-            raise ValueError(f'GGUF not found: {gguf}; run prepare_llm_model.py --preset {alias}')
+            raise ValueError(f'GGUF not found: {gguf}; run python -m scripts.inference.prepare_llm_model --preset {alias}')
         with self.gguf.open('rb') as handle:
             if handle.read(4) != b'GGUF':
                 raise ValueError('Model is not a GGUF file')
@@ -223,7 +223,7 @@ class ServerProcess:
 class Retriever:
     def __init__(self, index, encoder_dir, threads):
         import numpy as np
-        from rag_pipeline import E5Encoder, digest_file
+        from scripts.rag.rag_pipeline import E5Encoder, digest_file
         self.folder = Path(index)
         self.info = json.loads((self.folder / 'build_info.json').read_text())
         for name, field in [('index.sqlite', 'index_sha256'), ('embeddings.npy', 'embeddings_sha256')]:
@@ -239,7 +239,7 @@ class Retriever:
         self.models = [row[0] for row in self.db.execute('SELECT DISTINCT model FROM equipment')]
 
     def mentioned_models(self, question):
-        from rag_pipeline import normalized
+        from scripts.rag.rag_pipeline import normalized
         text = question.casefold()
         matches = []
         for model in self.models:
@@ -259,7 +259,7 @@ class Retriever:
         return next(iter(distinct.values())) if len(distinct) == 1 else None
 
     def resolve_target_models(self, value):
-        from rag_pipeline import normalized
+        from scripts.rag.rag_pipeline import normalized
         indexed = {normalized(model): model for model in self.models}
         if normalized(value) in indexed:
             return [indexed[normalized(value)]]
@@ -272,7 +272,7 @@ class Retriever:
         return result
 
     def retrieve(self, question, top_k, target_model=None):
-        from rag_pipeline import normalized, search_index
+        from scripts.rag.rag_pipeline import normalized, search_index
         started = time.monotonic()
         vector = self.encoder.encode(['query: ' + question])[0]
         embedded = time.monotonic()

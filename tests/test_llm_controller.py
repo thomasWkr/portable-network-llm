@@ -7,9 +7,9 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import MagicMock, patch
 
-import llm_controller as llm
-from mobile_telemetry import Telemetry
-from summarize_runs import summarize
+import scripts.inference.llm_controller as llm
+from scripts.mobile.mobile_telemetry import Telemetry
+from scripts.evaluation.summarize_runs import summarize
 
 
 def evidence(number, page=None, text=None):
@@ -91,9 +91,9 @@ class ControllerTests(unittest.TestCase):
             server.log_path = Path(folder) / 'server.log'
             server.process, server.handle = None, None
             client = SimpleNamespace(json=lambda endpoint: {'status': 'ok'}, timeout=2)
-            with patch('llm_controller.socket.socket') as socket, \
-                 patch('llm_controller.subprocess.Popen') as process, \
-                 patch('llm_controller.LlamaClient', return_value=client):
+            with patch('scripts.inference.llm_controller.socket.socket') as socket, \
+                 patch('scripts.inference.llm_controller.subprocess.Popen') as process, \
+                 patch('scripts.inference.llm_controller.LlamaClient', return_value=client):
                 socket.return_value.__enter__.return_value.connect_ex.return_value = 1
                 process.return_value.poll.return_value = None
                 self.assertEqual(server.start().timeout, 600)

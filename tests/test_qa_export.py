@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from summarize_runs import export_answers
+from scripts.evaluation.summarize_runs import export_answers
 
 
 class AnswerExportTests(unittest.TestCase):

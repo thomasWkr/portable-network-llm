@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-import download_manuals as dm
+import scripts.corpus.download_manuals as dm
 
 
 class DownloadTests(unittest.TestCase):

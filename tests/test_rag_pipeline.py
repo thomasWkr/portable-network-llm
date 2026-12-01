@@ -8,7 +8,7 @@ import unittest
 import numpy as np
 from tokenizers import Tokenizer, models, pre_tokenizers
 
-import rag_pipeline as rag
+import scripts.rag.rag_pipeline as rag
 
 
 class RagTests(unittest.TestCase):

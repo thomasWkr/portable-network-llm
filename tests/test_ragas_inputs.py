@@ -3,7 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from evaluate_ragas import prepare_samples
+from scripts.evaluation.evaluate_ragas import prepare_samples
 
 
 class RagasInputsTest(unittest.TestCase):

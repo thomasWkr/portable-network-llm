@@ -6,8 +6,10 @@ import subprocess
 import tarfile
 
 
-CODE = ['termux_battery_bridge.py', 'run_experiment.py', 'summarize_runs.py', 'prepare_llm_model.py',
-        'examples/questions.jsonl', 'llm_controller.py', 'mobile_telemetry.py', 'rag_pipeline.py', 'requirements/requirements-rag.txt',
+CODE = ['scripts/mobile/termux_battery_bridge.py', 'scripts/mobile/mobile_telemetry.py',
+        'scripts/evaluation/run_experiment.py', 'scripts/evaluation/summarize_runs.py',
+        'scripts/inference/prepare_llm_model.py', 'scripts/inference/llm_controller.py',
+        'scripts/rag/rag_pipeline.py', 'examples/questions.jsonl', 'requirements/requirements-rag.txt',
         'configs/llms.json', 'scripts/build_llama.sh', 'scripts/setup_phone_debian.sh',
         'docs/MOBILE.md', 'docs/RAG.md', 'docs/ENERGY.md']
 RAG_FILES = ['index.sqlite', 'embeddings.npy', 'build_info.json',
@@ -16,8 +18,8 @@ RAG_FILES = ['index.sqlite', 'embeddings.npy', 'build_info.json',
 
 
 def pack(args):
-    from llm_controller import DEFAULT_QUESTION_FILES, read_questions
-    from rag_pipeline import digest_file
+    from scripts.inference.llm_controller import DEFAULT_QUESTION_FILES, read_questions
+    from scripts.rag.rag_pipeline import digest_file
     presets = json.loads(Path(args.config).read_text())
     selected = []
     if not args.no_llms:
@@ -30,7 +32,7 @@ def pack(args):
     missing = [key for key in selected if not (Path(args.model_dir) / presets[key]['filename']).is_file()]
     if missing:
         raise ValueError('Missing weights for presets: ' + ', '.join(missing)
-                         + '. Prepare them with prepare_llm_model.py --preset PRESET.')
+                         + '. Prepare them with python -m scripts.inference.prepare_llm_model --preset PRESET.')
     files = {name: Path(name) for name in CODE}
     for name in DEFAULT_QUESTION_FILES:
         read_questions(name)
@@ -70,7 +72,7 @@ def inspect(args):
     if not args.serial:
         print(subprocess.run(command + ['devices', '-l'], capture_output=True, text=True, check=True).stdout)
         return
-    from mobile_telemetry import device_info
+    from scripts.mobile.mobile_telemetry import device_info
     info = device_info(args.serial)
     print(json.dumps(info, indent=2))
 
