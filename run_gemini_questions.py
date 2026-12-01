@@ -3,14 +3,18 @@
 import argparse
 import json
 import os
+import sys
+import time
 from pathlib import Path
 
 from llm_controller import DEFAULT_QUESTION_FILES, append_record, make_messages, read_questions
 
 
 def run_questions(client, model, max_tokens, batches, output):
+    incomplete = 0
     for name, questions in batches:
         log = output / name / f'{model}.jsonl'
+        usage_log = log.with_suffix('.usage.log')
         pending = {row['id']: row['question'] for row in questions}
         if log.exists():
             with log.open(encoding='utf-8') as handle:
@@ -23,16 +27,43 @@ def run_questions(client, model, max_tokens, batches, output):
         print(f'{name}: {len(pending)} questions remaining', flush=True)
         for identifier, question in pending.items():
             prompt = make_messages(question, [], no_rag=True)[0]['content']
+            print(f'{name}, question {identifier}: requesting answer', flush=True)
             response = client.models.generate_content(
                 model=model,
                 contents=prompt,
                 config={'max_output_tokens': max_tokens},
             )
-            answer = (response.text or '').strip()
+            candidates = response.candidates or ()
+            finish_reason = candidates[0].finish_reason if candidates else None
+            reason = getattr(finish_reason, 'value', finish_reason) or 'missing'
+            usage = response.usage_metadata
+            append_record(usage_log, {
+                'question_id': identifier,
+                'finish_reason': reason,
+                'max_output_tokens': max_tokens,
+                'prompt_token_count': usage.prompt_token_count if usage else None,
+                'thoughts_token_count': usage.thoughts_token_count if usage else None,
+                'candidates_token_count': usage.candidates_token_count if usage else None,
+                'total_token_count': usage.total_token_count if usage else None,
+            })
+            answer = (response.text or '').strip() if finish_reason in ('STOP', 'MAX_TOKENS') else ''
             if not answer:
-                raise ValueError(f'{name}, question {identifier}: Gemini returned no answer text')
-            append_record(log, {'question_id': identifier, 'question': question, 'answer': answer})
+                incomplete += 1
+                print(f'{name}, question {identifier}: skipped incomplete answer '
+                      f'(finish reason: {reason})', file=sys.stderr, flush=True)
+                continue
+            append_record(log, {
+                'question_id': identifier,
+                'question': question,
+                'answer': answer,
+                'finish_reason': reason,
+            })
+            print(f'{name}, question {identifier}: saved (finish reason: {reason})', flush=True)
         print(f'{name}: {log}', flush=True)
+        if usage_log.exists():
+            print(f'{name}: token usage in {usage_log}', flush=True)
+    if incomplete:
+        raise ValueError(f'{incomplete} incomplete answers skipped. Rerun to resume.')
 
 
 def main():
@@ -42,7 +73,7 @@ def main():
     selection = parser.add_mutually_exclusive_group()
     selection.add_argument('--model', default='gemini-3.1-flash-lite', help='Gemini API model ID')
     selection.add_argument('--list-models', action='store_true', help='List models supporting generateContent')
-    parser.add_argument('--max-tokens', type=int, default=1024)
+    parser.add_argument('--max-tokens', type=int, default=4096)
     parser.add_argument('--output', type=Path, default=Path('data/runs/gemini'))
     args = parser.parse_args()
     if args.max_tokens < 1:
@@ -58,23 +89,22 @@ def main():
     except ImportError:
         parser.error('Install the Gemini SDK with python -m pip install google-genai')
 
-    try:
-        with genai.Client(api_key=api_key, vertexai=False) as client:
-            if args.list_models:
-                for model in client.models.list():
-                    if model.name and 'generateContent' in (model.supported_actions or ()):
-                        print(model.name.removeprefix('models/'))
-                return
-            batches = [(Path(path).stem, read_questions(path)) for path in DEFAULT_QUESTION_FILES]
-            run_questions(client, args.model, args.max_tokens, batches, args.output)
-    except APIError as error:
-        hint = ''
-        if error.code == 503 and not args.list_models:
-            hint = ('\nRetry later to resume this model, or use --list-models '
-                    'and rerun with --model MODEL_ID.\n')
-        parser.exit(1, f'{error}\n{hint}')
-    except (OSError, ValueError, KeyError) as error:
-        parser.exit(1, f'{error}\n')
+    while True:
+        try:
+            with genai.Client(api_key=api_key, vertexai=False) as client:
+                if args.list_models:
+                    for model in client.models.list():
+                        if model.name and 'generateContent' in (model.supported_actions or ()):
+                            print(model.name.removeprefix('models/'))
+                else:
+                    batches = [(Path(path).stem, read_questions(path)) for path in DEFAULT_QUESTION_FILES]
+                    run_questions(client, args.model, args.max_tokens, batches, args.output)
+            return
+        except Exception as error:
+            if isinstance(error, APIError) and (error.code == 429 or error.status == 'RESOURCE_EXHAUSTED'):
+                parser.exit(1, f'{error}\nCheck your Gemini rate limits or quota, then rerun.\n')
+            print(f'{error}\nRetrying in 60 seconds.', file=sys.stderr, flush=True)
+            time.sleep(60)
 
 
 if __name__ == '__main__':

@@ -63,8 +63,8 @@ def summarize(paths):
     return summary
 
 
-def export_answers(paths, output, repeat=None):
-    """Export measured successful answers, preserving separate repetitions."""
+def successful_answers(paths, repeat=None):
+    """Load measured successful answers, preserving separate repetitions."""
     selected, experiments = {}, {}
     for path in paths:
         with Path(path).open(encoding='utf-8-sig') as handle:
@@ -95,7 +95,11 @@ def export_answers(paths, output, repeat=None):
         natural_id = tuple((0, int(part)) if part.isdigit() else (1, part.casefold())
                            for part in re.split(r'(\d+)', str(identifier)) if part)
         return experiments[(row.get('experiment_id', ''), row.get('question_set'))], natural_id, row.get('repeat') or 0
-    rows = sorted(selected.values(), key=order)
+    return sorted(selected.values(), key=order)
+
+
+def export_answers(paths, output, repeat=None):
+    rows = successful_answers(paths, repeat)
     output = Path(output)
     if any(output.resolve() == Path(path).resolve() for path in paths):
         raise ValueError('CSV output must not overwrite an input log')

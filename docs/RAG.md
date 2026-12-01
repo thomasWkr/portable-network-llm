@@ -71,3 +71,58 @@ All generated files are under `data/rag/` and ignored by Git:
 Rerun `build` after interruptions. Extraction and committed vector batches are cached; source changes and changed passage text get new cache keys. Builds use staging files and publish `build_info.json` last. Query checksums reject incomplete or mismatched output. Do not run two builds into the same output folder concurrently. Default embedding batch size is 8; `--threads` is 4 and `--extract-workers` is 4.
 
 For a later Android implementation, retain `index.sqlite`, `embeddings.npy`, `build_info.json` and the query encoder/tokenizer. The ONNX model can be used with an Android ONNX runtime; the Python CLI is the desktop prototype. The SQLite FTS5 extension must be available in the chosen Android SQLite library. PDF source paths are repository-relative and need mapping to the app's local document storage for citation viewing. The query-only generation controller and phone prototype are described in [MOBILE.md](MOBILE.md).
+
+## Score benchmark answers with RAGAS
+
+Run the evaluator after generation on the benchmark JSONL logs. It uses the
+recorded answer and the passages packed into the prompt.
+
+| Metric | What it measures |
+| --- | --- |
+| Factual correctness (claim-level F1) | Agreement between the generated answer and the reference answer |
+| Faithfulness | How much of the generated answer is supported by the retrieved passages |
+| Context recall | How much of the reference answer is covered by the retrieved passages |
+
+Benchmark logs can include the reference in `gold.resposta_ideal`.
+Use `--questions` to supply missing references or rescore recorded answers
+against a revised reference. A supplied reference takes precedence when both
+the question ID and exact question text match. Keep each factual claim on its
+own line in `resposta_ideal`. For example,
+`data/runs/s20-qwen.jsonl` and `data/runs/s20-no-rag-qwen.jsonl` use an older
+question set and need its original references. The evaluator excludes warm-ups
+and failed generation attempts. The JSON report includes
+per-answer scores and per-experiment means with counts for scored, skipped,
+and undefined metrics. No-RAG runs can receive factual correctness scores.
+Their context-dependent metrics are skipped.
+
+Install the evaluator dependencies in a separate virtual environment.
+
+```bash
+python -m venv .venv-eval
+.venv-eval/bin/python -m pip install -r requirements/requirements-eval.txt
+```
+
+The final TCC used a local Qwen3.5-9B Q4_K_M judge. Download the [pinned GGUF from Unsloth](https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/blob/3885219b6810b007914f3a7950a8d1b469d598a5/Qwen3.5-9B-Q4_K_M.gguf) into `data/llm/` and start the judge on the computer in a separate terminal.
+
+```bash
+.runtime/llama.cpp/build/bin/llama-server \
+  -m data/llm/Qwen3.5-9B-Q4_K_M.gguf --alias qwen3.5-9b \
+  --host 127.0.0.1 --port 18091 --jinja --reasoning off --reasoning-budget 0 \
+  -c 32768 -np 1
+```
+
+Pass the loopback endpoint to the evaluator. The OpenAI client requires a key value, and this local server accepts a placeholder.
+
+```bash
+OPENAI_API_KEY=local .venv-eval/bin/python evaluate_ragas.py \
+  path/to/rag-run.jsonl path/to/no-rag-run.jsonl \
+  --questions input_sources/questions_broad.csv \
+  --questions input_sources/questions_specific.csv \
+  --judge-model qwen3.5-9b --base-url http://127.0.0.1:18091/v1 \
+  --output data/runs/ragas-evaluation.json
+```
+
+Use `--limit 1` for a scoring smoke test. Use `--prepare-only`
+to inspect inputs and metric eligibility without an API
+key or the evaluator dependencies. The scores are estimates based on the
+reference answers and the judge's assessment.

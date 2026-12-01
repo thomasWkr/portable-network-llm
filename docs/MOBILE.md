@@ -85,16 +85,16 @@ bash scripts/setup_phone_debian.sh
 
 Use `--run-label s20-proot` on the other phone. Initial setup needs internet for Debian packages, Python dependencies and pinned llama.cpp source. After setup, model, encoder and index are local: questions do not require internet or the computer. Do not rebuild the index on the phone; use the packaged frozen index. Compile the runtime on each phone rather than reusing binaries built for newer ARM instruction sets.
 
-The server is bound to `127.0.0.1`; no public chat service is started. The Python CLI is the prototype interface. No custom Android application or root access is required for this route. Installation and real-device inference remain to be verified on the S10 Lite and S20.
+The server listens on `127.0.0.1`. The Python CLI runs inside Termux and Debian without requiring Android root. The final TCC reports experiments on the Galaxy S26 and Galaxy S10 Lite.
 
 ## Teste completo no celular
 
-Os arquivos `input_sources/questions_broad.csv` e `input_sources/questions_specific.csv` têm 50 perguntas cada. O formato inclui `id`, `fabricante_alvo`, `modelo_alvo`, `question`, `esperado_completude` e `resposta_ideal`. Por padrão, apenas o enunciado entra no prompt. Os demais campos ficam em `gold` no JSONL para avaliação posterior.
+Os conjuntos [amplo](../input_sources/questions_broad.csv) e [específico](../input_sources/questions_specific.csv) têm 50 perguntas cada. Os campos `esperado_completude`, `resposta_ideal` e `citacoes_pdf` ficam em `gold` no JSONL. Na matriz do TCC, o modelo-alvo orienta a busca com RAG e o gerador recebe o enunciado e os blocos recuperados.
 
 1. No computador, confirme que o índice corresponde aos PDFs que serão usados. Se o acervo mudou, reconstrua com `.venv-rag/bin/python rag_pipeline.py build`. Prepare os modelos escolhidos e empacote o mesmo índice e os dois CSVs para cada telefone.
 
    ```bash
-   .venv-rag/bin/python mobile_tools.py pack --llms qwen3.5-0.8b,smollm2-360m \
+   .venv-rag/bin/python mobile_tools.py pack --all-llms \
      --output data/mobile/portable-network-llm-full-test.tar.gz
    adb devices -l
    adb -s PHONE_SERIAL push data/mobile/portable-network-llm-full-test.tar.gz \
@@ -108,29 +108,31 @@ Os arquivos `input_sources/questions_broad.csv` e `input_sources/questions_speci
      --llm qwen3.5-0.8b --run-label s20-proot-smoke
    ```
 
-3. Ainda no Debian, rode a matriz com RAG e depois a condição sem RAG, mantendo os demais parâmetros iguais. Use `s20-proot` no outro aparelho. Para medir bateria, deixe o coletor da [ponte Termux:API](ENERGY.md) ativo e acrescente `--battery-file /mnt/download/battery.json` a ambas as execuções. Desconecte o cabo durante a medição de energia.
+3. No Debian, rode as três condições do Galaxy S26. Para medir bateria, ative o coletor da [ponte Termux:API](ENERGY.md), acrescente `--battery-file /mnt/download/battery.json` aos comandos e desconecte o cabo durante a medição.
 
    ```bash
-   PHONE_LABEL=s20-proot
-   .venv-rag/bin/python run_experiment.py --llms qwen3.5-0.8b,smollm2-360m \
-     --run-label "$PHONE_LABEL" --repeats 3 --warmup 1 --model-cooldown 30 \
-     --output "data/runs/${PHONE_LABEL}/rag"
-   .venv-rag/bin/python run_experiment.py --llms qwen3.5-0.8b,smollm2-360m \
-     --run-label "$PHONE_LABEL" --repeats 3 --warmup 1 --model-cooldown 30 \
-     --no-rag --output "data/runs/${PHONE_LABEL}/no-rag"
+   PHONE_LABEL=s26-proot
+   common=(--run-label "$PHONE_LABEL" --repeats 1 --warmup 1 --threads 4 \
+     --context 4096 --max-tokens 384 --seed 42)
+   .venv-rag/bin/python run_experiment.py "${common[@]}" --no-rag \
+     --output "data/runs/${PHONE_LABEL}/no-rag"
+   for k in 1 3; do
+     .venv-rag/bin/python run_experiment.py "${common[@]}" --top-k "$k" \
+       --filter-rag-by-equipment-model --output "data/runs/${PHONE_LABEL}/rag-k${k}"
+   done
    ```
 
-   A matriz totaliza 1.200 respostas medidas por telefone, com 100 perguntas, três repetições, dois modelos e duas condições. Cada conjunto tem uma pasta própria e um JSONL por modelo. Se houver interrupção, repita o comando com os mesmos parâmetros e a mesma pasta. A retomada usa as respostas já concluídas e tenta novamente as que falharam. Consulte `model_status.jsonl` e os arquivos `.console.log` se um lote terminar com erro.
+   A matriz principal totaliza 1.500 respostas medidas, com 100 perguntas, cinco modelos e três condições. Para repetir o ensaio do Galaxy S10 Lite, use apenas `--llms qwen3.5-2b` com `--top-k 1` e um rótulo próprio. Estes comandos usam a revisão atual do controlador. Parte dos lotes históricos com três blocos usou outra revisão. Se houver interrupção, repita o comando com os mesmos parâmetros e a mesma pasta. Consulte `model_status.jsonl` e os arquivos `.console.log` se um lote terminar com erro.
 
 4. Resuma os JSONL de respostas e copie os resultados para o armazenamento compartilhado. O resumo separa aparelho, modelo, condição RAG e conjunto de perguntas.
 
    ```bash
-   .venv-rag/bin/python summarize_runs.py "data/runs/${PHONE_LABEL}"/{rag,no-rag}/questions_*/*.jsonl \
+   .venv-rag/bin/python summarize_runs.py "data/runs/${PHONE_LABEL}"/{no-rag,rag-k1,rag-k3}/questions_*/*.jsonl \
      --csv "data/runs/${PHONE_LABEL}/summary.csv"
    tar -czf "/mnt/download/${PHONE_LABEL}-results.tar.gz" -C data/runs "$PHONE_LABEL"
    ```
 
-   No computador, recupere o pacote com `adb -s PHONE_SERIAL pull /sdcard/Download/s20-proot-results.tar.gz` ou copie pelo gerenciador de arquivos. Confira 150 respostas concluídas por combinação de modelo, conjunto e condição. Para avaliar a qualidade, confronte as respostas do JSONL com `gold.esperado_completude` e `gold.resposta_ideal`. O resumo só mede execução. A avaliação das respostas e das fontes citadas é manual.
+   No computador, recupere o pacote com `adb -s PHONE_SERIAL pull /sdcard/Download/s26-proot-results.tar.gz` ou copie pelo gerenciador de arquivos. Confira 50 respostas medidas por combinação de modelo, conjunto e condição no S26. Para calcular as métricas de qualidade da versão final, use o [avaliador RAGAS](RAG.md#score-benchmark-answers-with-ragas).
 
 ### Lotes personalizados
 

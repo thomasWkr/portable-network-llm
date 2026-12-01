@@ -1,4 +1,6 @@
 *.csv
+!/input_sources/questions_broad.csv
+!/input_sources/questions_specific.csv
 __pycache__/
 .venv/
 input_sources/manuals/
@@ -9,3 +11,15 @@ data/manuals_search.log
 .venv-rag/
 data/
 .runtime/
+
+.venv-eval/
+
+# Local research artifacts
+/output/
+*.pdf
+*.gguf
+*.onnx
+*.sqlite
+*.sqlite-*
+*.tar.gz
+*.zip

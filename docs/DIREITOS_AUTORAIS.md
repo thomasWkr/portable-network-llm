@@ -1,0 +1,16 @@
+# Direitos autorais e publicação
+
+O repositório reúne código, configurações, documentação do método e as duas planilhas do TCC, com referências às fontes. O corpus e o pacote móvel foram usados localmente para pesquisa e ficaram fora do Git. Para reproduzir o estudo, registre a origem, a versão e, quando disponível, o SHA-256 de cada entrada. Para conteúdo de terceiros, registre também o titular, os termos aplicáveis e os usos cobertos.
+
+## Corpus e resultados
+
+- **Manuais de equipamentos.** A auditoria de 17 de novembro de 2026 registrou 415 PDFs, com 113 sinais de restrição e nenhuma autorização verificada para uso em base de texto integral. Use as URLs oficiais como referências bibliográficas. Para indexar, transferir ou publicar esses materiais, confirme a licença, obtenha autorização ou valide com a orientação do TCC a base legal aplicável a cada uso. [Auditoria de acesso e reúso](manual-access-audit.md) · [Revisão de fontes oficiais](official-manual-filter.md)
+- **Referências de redes.** Consulte as condições de cada publicação da ITU-T. Peter L. Dordal publica *An Introduction to Computer Networks* sob CC BY-NC-ND, com condições adicionais descritas no prefácio. Confira a edição usada e o alcance da licença antes de distribuir a obra ou material derivado. [Política de direitos autorais da ITU](https://www.itu.int/home/Copyright/) · [Site do livro](https://intronetworks.cs.luc.edu/index.html)
+- **Índice, pacotes e dados de avaliação.** O SQLite armazena trechos extraídos, e o pacote móvel inclui o índice mesmo quando `--include-pdfs` está desativado. Os logs podem conter evidências, prompts e citações com texto das fontes. O RAGAS pode enviar trechos recuperados ao endpoint configurado. Revise o conteúdo e a autorização antes de compartilhar esses arquivos ou executar a avaliação externa. Para divulgar resultados, prefira métricas agregadas e exemplos revisados.
+- **Citações no TCC.** A Lei nº 9.610/1998, art. 29, trata de reprodução e armazenamento, inclusive em bases de dados. O art. 46, III, prevê a citação para estudo, crítica ou polêmica na medida justificada pela finalidade, com indicação do autor e da origem. Identifique também a versão e a página para permitir conferência. [Lei nº 9.610/1998](https://www.planalto.gov.br/ccivil_03/leis/l9610.htm)
+
+## Código, modelos e artefatos do TCC
+
+- **Código próprio.** A licença do projeto ainda precisa ser definida pelos titulares. Confirme a autoria das contribuições e as regras institucionais aplicáveis antes de adicionar uma licença para publicação.
+- **Modelos e dependências.** Reproduza o ambiente a partir das fontes indicadas, usando as revisões registradas. Caso distribua pesos, conversões GGUF ou binários, confira os termos do modelo original e da conversão ou distribuição efetivamente usada. Inclua os avisos exigidos pelas licenças aplicáveis. [Fontes e revisões utilizadas](PROJECT_OVERVIEW.md#model-and-runtime-sources)
+- **Dados da Anatel e manuscrito.** Registre os termos do conjunto exato da Anatel antes de republicar o CSV ou suas exportações. Para publicar o manuscrito ou o ZIP de fontes, revise separadamente os direitos das figuras, dos trechos e da classe LaTeX `infufrgs.cls`, cujo cabeçalho local indica LPPL 1.3c ou posterior.

@@ -1,6 +1,33 @@
-# portable-network-llm
+# Portable Network LLM
 
-O [guia de teste completo no celular](docs/MOBILE.md#teste-completo-no-celular) descreve o empacotamento, a execução com os conjuntos `questions_broad.csv` e `questions_specific.csv` e a coleta dos resultados.
+Protótipo de TCC para avaliar respostas de suporte a redes ópticas em português, com execução local em Android e recuperação de trechos de documentação técnica. A [visão geral do projeto](docs/PROJECT_OVERVIEW.md) descreve o método e os experimentos.
+
+## Perguntas do TCC
+
+| Conjunto | Perguntas | Conteúdo |
+| --- | ---: | --- |
+| [Amplo (CSV)](input_sources/questions_broad.csv) | 50 | 40 sobre equipamentos, linhas ou marcas e 10 sobre redes PON, acesso e provisionamento |
+| [Específico (CSV)](input_sources/questions_specific.csv) | 50 | Cenários técnicos sobre modelos identificados, incluindo instalações com vários equipamentos |
+
+As planilhas incluem o enunciado, os metadados de equipamento, os critérios de completude, a resposta de referência e as referências a documentos e páginas. As respostas de referência servem à avaliação automatizada e ficam fora do prompt de geração.
+
+## Experimento da versão final
+
+- **Galaxy S26.** Cinco modelos locais responderam às 100 perguntas sem RAG, com até um bloco de evidência e com até três blocos. Foram 1.500 respostas medidas, com quatro threads, janela de 4.096 tokens e limite de 384 tokens de saída. Parte dos lotes com três blocos usou outra revisão do controlador.
+- **Comparações.** O Galaxy S10 Lite executou o Qwen3.5 2B com um bloco. A comparação em nuvem usou o Gemini 3.6 Flash com as mesmas perguntas e sem evidências do índice local.
+- **Avaliação.** Após a geração, o RAGAS 0.4.4 usou o Qwen3.5-9B Q4_K_M como juiz local. As métricas foram F1 factual, fidelidade e cobertura do contexto. Os testes locais também registraram latência, memória e, quando havia amostras válidas, energia estimada do aparelho.
+
+## Reprodução
+
+1. Prepare o corpus, o encoder e o índice no computador. [Guia do RAG](docs/RAG.md#setup-and-rebuild)
+2. Prepare os pesos e configure a execução offline no Android via Termux e Debian. [Guia do teste no celular](docs/MOBILE.md#teste-completo-no-celular) · [Medição de energia](docs/ENERGY.md)
+3. Execute a matriz, resuma os logs e calcule as métricas de qualidade. [Avaliação com RAGAS](docs/RAG.md#score-benchmark-answers-with-ragas)
+
+Para a comparação em nuvem, instale `google-genai` no ambiente Python, configure `GEMINI_API_KEY` e rode `python run_gemini_questions.py --model gemini-3.6-flash`. O script usa as duas planilhas do repositório.
+
+O corpus usado no TCC e o pacote móvel foram usados localmente para pesquisa. Os PDFs, o índice com trechos, os pesos e os logs ficam fora do Git. A coleta abaixo ajuda a montar um corpus local. Uma nova coleta pode produzir um índice diferente do usado no TCC. [Direitos autorais e publicação](docs/DIREITOS_AUTORAIS.md)
+
+## Coleta de manuais
 
 Download equipment manuals from the filtered CSV:
 
@@ -40,3 +67,5 @@ For the official Brave API, set `BRAVE_API_KEY` and use `--provider brave`. This
 The offline embedding and retrieval pipeline is documented in [docs/RAG.md](docs/RAG.md). It indexes the existing equipment PDFs and `input_sources/other_sources/`, with multilingual E5 vectors, SQLite keyword retrieval, and page references. Setup uses `requirements/requirements-rag.txt`; the entry points are `prepare_rag_model.py` and `rag_pipeline.py`.
 
 The query-only LLM controller and Android prototype are described in [docs/MOBILE.md](docs/MOBILE.md). Start with `.venv-rag/bin/python llm_controller.py ask "Qual é a função da ONU?"`. The controller generates answers with page citations; batch runs capture raw answers and metrics for later evaluation.
+
+Recorded benchmark answers can be scored with RAGAS using the [evaluation guide](docs/RAG.md#score-benchmark-answers-with-ragas).

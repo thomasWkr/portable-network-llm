@@ -1,0 +1,185 @@
+﻿id,fabricante_alvo,modelo_alvo,question,esperado_completude,resposta_ideal,citacoes_pdf
+1,Intelbras,ONT 1420 G,Tô instalando uma ONT 1420 G da Intelbras e o LED LOS tá piscando vermelho. Qual o procedimento padrão de verificação física antes de acionar o NOC?,"- Inspeção e limpeza do conector
+- Verificação do cordão
+- Medição da potência óptica","O conector SC/APC deve ser inspecionado e limpo.
+O cordão óptico deve ser verificado quanto a danos ou dobras.
+A potência recebida deve ser medida na ponta do cliente.","Intelbras_S.a._Industria_de_Telecomunicacao_Eletronica_Brasileira_ONT_1420_G_6bdbe575_36ac8d3be08b.pdf, p. 13 | Intelbras_S.a._Industria_de_Telecomunicacao_Eletronica_Brasileira_ONT_1420_G_6bdbe575_36ac8d3be08b.pdf, p. 17"
+2,Intelbras,ONT 121 W,Qual o endereço IP padrão de fábrica e as credenciais de acesso web para configurar a ONT Intelbras 121 W na casa do cliente?,"- IP padrão
+- Usuário de fábrica
+- Senha de fábrica","O endereço IP padrão da ONT Intelbras 121 W é 192.168.1.1.
+O usuário de fábrica é admin.
+A senha de fábrica é intelbras.","Intelbras_S.a._Industria_de_Telecomunicacao_Eletronica_Brasileira_ONT_121_W_78869609_01640b0667ea.pdf, p. 7"
+3,Intelbras,ONT 142N W,Preciso colocar a Intelbras ONT 142N W em modo Bridge na instalação porque o cliente usa um firewall próprio. Como faço isso na interface web?,"- Menu WAN
+- Tipo Bridge
+- Vínculo da porta LAN
+- VLAN quando exigida","A configuração é feita em Interface WAN no painel web.
+O tipo de conexão WAN deve ser Bridge.
+A porta LAN à qual o firewall será conectado deve ser vinculada à WAN em bridge.
+A VLAN deve ser configurada se a entrega exigir.","Intelbras_S.a._Industria_de_Telecomunicacao_Eletronica_Brasileira_ONT_142N_W_0e23dc92_ab4841bb1cdb.pdf, pp. 7, 8, 10"
+4,Intelbras,ONU 110,"Na instalação de uma Intelbras ONU 110 simples, o cliente reclamou que não passa mais de 100 Mbps no cabo. A porta dela é Gigabit ou Fast?",- Tipo da porta LAN,A porta LAN da Intelbras ONU 110 é Gigabit Ethernet.,"Intelbras_S.a._Industria_de_Telecomunicacao_Eletronica_Brasileira_ONU_110_441e7c0e_49873daf4621.pdf, pp. 6, 10"
+5,Intelbras,WiFiber AX 1800 / AX 1800V,Tô subindo uma Intelbras WiFiber AX 1800V em rede mesh com outro roteador da mesma linha. Preciso passar cabo entre eles ou ela faz backhaul sem fio via EasyMesh?,"- Pareamento sem fio com nó compatível
+- Cabo opcional","A WiFiber AX 1800V permite interligação mesh sem fio via WPS com um nó inMesh compatível.
+O cabo Ethernet é opcional nesse pareamento.","Intelbras_S.a._Industria_de_Telecomunicacao_Eletronica_Brasileira_WiFiber_AX_1800_dfc3fef3_d7144788063b.pdf, p. 20 | Intelbras_S.a._Industria_de_Telecomunicacao_Eletronica_Brasileira_WiFiber_AX_1800V_0a169f1b_b3a6588f9297.pdf, p. 21"
+6,Intelbras,ONT 140 PoE,Vou instalar uma Intelbras ONT 140 PoE num ponto onde não tem tomada perto. Ela recebe alimentação via PoE reverso pela porta LAN?,"- PoE de saída
+- Alimentação pela fonte","As portas LAN PoE da ONT 140 PoE fornecem energia a outros equipamentos.
+A ONT 140 PoE é alimentada pela entrada da fonte.","Intelbras_S.a._Industria_de_Telecomunicacao_Eletronica_Brasileira_ONT_140_PoE_a16865f7_af698f12dc2b.pdf, p. 7"
+7,Intelbras,WiFiber 1200R,Qual o botão e o tempo de pressionamento para resetar de fábrica uma Intelbras WiFiber 1200R que veio pré-configurada de outro cliente?,"- Botão RESET
+- Tempo configurado","O botão de restauração é o RESET físico.
+O tempo de pressionamento é o configurado em Reset button delay.","Intelbras_S.a._Industria_de_Telecomunicacao_Eletronica_Brasileira_WiFiber_1200R_a348aec5_eb1640d31ba0.pdf, pp. 58, 59"
+8,TP-Link,Archer AX10,Tô instalando um roteador TP-Link Archer AX10 atrás de uma ONU bridge. Ele suporta discagem PPPoE com VLAN tagging na porta WAN?,"- Suporte a PPPoE
+- Suporte a VLAN na WAN","O TP-Link Archer AX10 suporta PPPoE na porta WAN.
+O TP-Link Archer AX10 suporta marcação 802.1Q na WAN.","TP-LINK_Technologies_Co._Ltd._Archer_AX10_aa67de83_6c4d5cd541c6.pdf, p. 7 | TP-LINK_Technologies_Co._Ltd._Archer_AX10_aa67de83_6c4d5cd541c6.pdf, p. 8 | TP-Link Archer AX10 V3 User Guide (PDF), pp. 20–21 e 98 — https://static.tp-link.com/upload/manual/2024/202406/20240605/1910013635_Archer%20AX10%203.0_UG_V1.pdf"
+9,TP-Link,XZ000-G3 / XZ005-G6,Qual a diferença prática na instalação entre usar uma ONU TP-Link XZ000-G3 e uma XZ005-G6?,"- Padrão PON de cada modelo
+- Velocidade LAN de cada modelo","A XZ000-G3 opera em GPON.
+A XZ000-G3 tem LAN Gigabit.
+A XZ005-G6 suporta GPON e EPON.
+A XZ005-G6 tem LAN de 2,5 GbE.","TP-LINK_Technologies_Co._Ltd._XZ000-G3_75c56821_a028ec9706f6.pdf, p. 1 | TP-LINK_Technologies_Co._Ltd._XZ005-G6_fa3a6d87_fe492500c2ce.pdf, p. 1"
+10,TP-Link,XC220-G3 / XC220-G3v,Qual a diferença entre os modelos TP-Link XC220-G3 e XC220-G3v que vieram no estoque da equipe?,"- Padrão PON de cada modelo
+- Quantidade de portas LAN
+- Presença de porta FXS na G3v","A versão documentada da XC220-G3 suporta XPON.
+A XC220-G3 documentada tem duas portas LAN Gigabit.
+A XC220-G3v documentada suporta GPON.
+A XC220-G3v documentada tem quatro portas LAN Gigabit.
+A XC220-G3v documentada tem uma porta FXS.","TP-LINK_Technologies_Co._Ltd._XC220-G3_929ff597_2484cce68800.pdf, p. 1 | TP-LINK_Technologies_Co._Ltd._XC220-G3v_bf461138_1d27860539e7.pdf, p. 2 | TP-LINK_Technologies_Co._Ltd._XC220-G3v_bf461138_9961d9de8e84.pdf, p. 3"
+11,TP-Link,XX230v / XX530v,Tô instalando uma ONT TP-Link XX230v (ou XX530v) com Wi-Fi 6. Ela já tem entrada direta de fibra GPON ou precisa de ONU separada?,"- Entrada GPON integrada nos dois modelos
+- Ligação direta da fibra","A XX230v tem entrada óptica GPON integrada.
+A XX530v tem entrada óptica GPON integrada.
+A fibra pode ser ligada diretamente à porta PON desses modelos.","TP-LINK_Technologies_Co._Ltd._XX230v_c987d8cb_c0667ba09524.pdf, p. 1 | TP-LINK_Technologies_Co._Ltd._XX530v_bff6642c_ef651dc19443.pdf, p. 3"
+12,TP-Link,EAP625GP-Wall,Vou instalar um TP-Link EAP625GP-Wall num quarto de hotel. Como ele é alimentado e onde entra a fibra óptica nele?,"- Alimentação CA
+- Entrada óptica GPON","O EAP625GP-Wall é alimentado por 100–240 V CA.
+A fibra entra na porta óptica GPON.","TP-LINK_Technologies_Co._Ltd._EAP625GP-Wall_d3f0553d_c4fa6834d6cc.pdf, p. 2 | TP-LINK_Technologies_Co._Ltd._EAP625GP-Wall_d3f0553d_c4fa6834d6cc.pdf, pp. 4, 6"
+13,TP-Link,DS-P7001-08 / DS-P7001-16,"Na ativação de uma OLT Pizza-box TP-Link DS-P7001-16 no POP, qual módulo SFP óptico precisa ser encaixado nas portas PON?",- Tipo de SFP para a porta PON,"As portas PON da DS-P7001-16 usam transceptores SFP de OLT GPON compatíveis.
+A classe óptica do SFP deve corresponder ao orçamento do enlace.","TP-LINK_Technologies_Co._Ltd._DS-P7001-16_9664b15e_ac2ee775e342.pdf, p. 7 | TP-LINK_Technologies_Co._Ltd._DS-P7001-08_21e51d53_063bb6eece05.pdf, p. 2"
+14,Nokia,G-010G-Q / G-010P-A,Tô com duas ONUs bridge da Nokia na van: a G-010G-Q e a G-010P-A. Qual a diferença entre elas na hora de instalar?,"- PoE na G-010P-A
+- Fonte na G-010G-Q","A G-010P-A pode ser alimentada por PoE 802.3af/at.
+A G-010G-Q usa a fonte especificada para o equipamento.","Nokia_Solutions_and_Networks_Oy_G-010G-Q_0bd762b7_a7241ddce06c.pdf, p. 1 | Nokia_Solutions_and_Networks_Oy_G-010P-A_54608c2f_07daf08bdf79.pdf, p. 2"
+15,Nokia,G-140W-H / G-1426G-A,"Na instalação de uma ONT Nokia G-1426G-A (ou G-140W-H), quantas portas LAN Gigabit e quantas portas de telefone ela oferece para o cliente?","- Quantidade de portas LAN Gigabit
+- Quantidade de portas FXS","A G-1426G-A tem quatro portas LAN Gigabit.
+A G-1426G-A tem uma porta FXS.
+A G-140W-H tem quatro portas LAN Gigabit.
+A G-140W-H tem uma porta FXS.","Nokia_Solutions_and_Networks_Oy_G-140W-H_5dd9a8fb_accfdc1c5f9d.pdf, p. 1 | Nokia_Solutions_and_Networks_Oy_G-140W-H_5dd9a8fb_accfdc1c5f9d.pdf, p. 2 | Nokia ONT G-1426G-A Data Sheet (PDF), pp. 1–2 — https://onestore.nokia.com/asset/f/214672/"
+16,Nokia,XS-2426G-B,Fui ativar um cliente empresarial com a ONT Nokia XS-2426G-B. Ela funciona numa porta GPON comum ou exige placa XGS-PON na OLT?,- Exigência de XGS-PON,"A XS-2426G-B exige uma porta que opere em XGS-PON, dedicada ou combo compatível.","Nokia_Solutions_and_Networks_Oy_XS-2426G-B_50269701_5e77801d8181.pdf, p. 1 | Nokia_Solutions_and_Networks_Oy_XS-2426G-B_50269701_5e77801d8181.pdf, p. 2 | Nokia_Solutions_and_Networks_Oy_XS-2426G-B_50269701_5e77801d8181.pdf, p. 3"
+17,Teracom / Datacom,DM984-100B / DM985-100,Qual o padrão do conector óptico na ONU Datacom/Teracom DM985-100 (ou DM984-100B)? É verde (APC) ou azul (UPC)?,- Conector SC/APC nos dois modelos,"A DM985-100 usa conector óptico SC/APC verde.
+A DM984-100B usa conector óptico SC/APC verde.","TERACOM_TELEMATICA_S.A._DM985_-100_1fa19e86_b35fefca8766.pdf, p. 4 | TERACOM_TELEMATICA_S.A._DM984_-_100B_e207c94c_e980a982761f.pdf, p. 4"
+18,Teracom / Datacom,DM986-416 / DM986-416 AX27,Tô instalando uma ONT Datacom DM986-416 AX27. Ela tem suporte a gerenciamento remoto via TR-069 e OMCI simultaneamente?,- Suporte conjunto a OMCI e TR-069,A DM986-416 AX27 permite o uso conjunto de OMCI e TR-069.,"TERACOM_TELEMATICA_S.A._DM986-416_AX27_d840498a_bf1d81d12e1a.pdf, p. 5"
+19,Teracom / Datacom,DM4618 OLT,Qual o tipo de alimentação e redundância suportada pela OLT Datacom DM4618 no rack da estação?,"- Opções de fonte CA e CC
+- Redundância","A DM4618 suporta fontes CA de 100–240 V.
+A DM4618 suporta fontes CC de −48 V.
+A DM4618 aceita duas fontes redundantes.
+As fontes da DM4618 são substituíveis a quente.","TERACOM_TELEMATICA_S.A._DM4618_OLT_3c8fff67_79be09cdba99.pdf, pp. 6, 7"
+20,V-Solution (VSOL),V2801S / V2801RGW,Vou subir uma ONU VSOL V2801S numa rede que ainda tem trecho EPON e outro GPON. Ela funciona nos dois padrões (XPON)?,"- Suporte a GPON
+- Suporte a EPON","A V2801S suporta GPON.
+A V2801S suporta EPON.","SHENZHEN_BST4_TECH_Co._Ltd_V2801S_a010ec41_40585e139727.pdf, p. 1 | SHENZHEN_BST4_TECH_Co._Ltd_V2801S_a010ec41_40585e139727.pdf, p. 2"
+21,V-Solution (VSOL),V2802DAC / HG323DAC,Tô instalando uma ONT VSOL HG323DAC (ou V2802DAC). O sufixo 'DAC' significa que ela tem Wi-Fi Dual Band AC?,- Wi-Fi 5 de duas bandas nos dois modelos,"A HG323DAC tem Wi-Fi 5 de duas bandas.
+A V2802DAC tem Wi-Fi 5 de duas bandas.","Guangzhou_V-Solution_Telecommunication_Technology_CO._Ltd_V2802DAC_870d6bbd_60ccafda0a4e.pdf, p. 1 | Guangzhou_V-Solution_Telecommunication_Technology_CO._Ltd_HG323DAC_246958c6_440191fac94d.pdf, p. 1 | Guangzhou_V-Solution_Telecommunication_Technology_CO._Ltd_V2802DAC_870d6bbd_60ccafda0a4e.pdf, p. 2"
+22,V-Solution (VSOL),V1600G1-B / V1600D16,Qual a capacidade máxima de clientes por porta PON numa OLT GPON VSOL como a V1600G1-B ou V1600D16?,"- Divisão máxima na V1600G1-B
+- Identificação da V1600D16 como EPON","A V1600G1-B suporta divisão de até 1:128 por porta GPON.
+A V1600D16 opera em EPON.","Guangzhou_V-Solution_Telecommunication_Technology_CO._Ltd_V1600G1-B_cb4ab98d_a3f200690650.pdf, p. 1 | Guangzhou_V-Solution_Telecommunication_Technology_V1600D16_cf141c18_610a8e27cc4d.pdf, p. 1 | Guangzhou_V-Solution_Telecommunication_Technology_CO._Ltd_V1600G1-B_cb4ab98d_a3f200690650.pdf, p. 2"
+23,C-Data,FD511GW-X-R361 / FD511GW-X-R371,Vou instalar uma ONU C-Data FD511GW-X-R371. Quantas portas de rede e qual padrão Wi-Fi ela entrega pro cliente?,"- Quantidade e tipo de portas LAN
+- Padrão e banda do Wi-Fi","A FD511GW-X-R371 tem uma porta LAN Gigabit.
+A FD511GW-X-R371 oferece Wi-Fi 802.11n em 2,4 GHz.","Shenzhen_C-Data_Technology_Co._Ltd._FD511GW-X-R371_b19cd56a_7ddf6df2b412.pdf, p. 1"
+24,C-Data,FD604GW-DX-R760,Tô com uma ONT C-Data FD604GW-DX-R760 para instalar num escritório pequeno. Quais interfaces físicas ela tem disponíveis?,"- Interface óptica
+- Portas LAN
+- Portas telefônicas","A FD604GW-DX-R760 tem uma interface óptica XPON.
+A FD604GW-DX-R760 tem quatro portas LAN Gigabit.
+A FD604GW-DX-R760 tem duas portas telefônicas RJ-11.","Shenzhen_C-Data_Technology_Co._Ltd_FD604GW-DX-R760_f5d19bc8_24c5538b5617.pdf, p. 1"
+25,C-Data,FD1616S-B0,"Na instalação da OLT C-Data FD1616S-B0 no rack, quais portas de uplink ela tem para ligar no nosso switch de borda 10G?",- Quantidade e tipo de uplinks 10G,A FD1616S-B0 oferece duas portas SFP+ de 10 Gb/s para uplink.,"Shenzhen_C-Data_Technology_Co._Ltd_FD1616S-B0_e9cdbe27_1d98af33c307.pdf, p. 3 | Shenzhen_C-Data_Technology_Co._Ltd_FD1616S-B0_e9cdbe27_1d98af33c307.pdf, p. 2"
+26,Tenda,HG15 / HG21,Qual o endereço de acesso padrão e o usuário/senha de fábrica para entrar no painel da ONT Tenda HG15 (ou HG21) durante a instalação?,"- Acesso padrão da HG21
+- Como confirmar o acesso da HG15","O endereço padrão da HG21 é 192.168.1.1.
+O usuário padrão da HG21 é admin.
+A senha padrão da HG21 consta na etiqueta inferior.
+Para a HG15, os dados de acesso devem ser conferidos na etiqueta ou com o provedor.","Shenzhen_Tenda_Technology_Co._Ltd._HG21_10d1bb44_30d18563f45b.pdf, pp. 11, 12"
+27,Tenda,F3,O cliente tem um roteador Tenda F3 antigo e quer usar ele como repetidor Wi-Fi para ampliar o sinal da ONT principal. Como configuro isso?,"- Modo Repetidor Universal
+- Rede Wi-Fi de origem
+- Senha da rede","O modo Repetidor Universal fica no menu Repetidor Sem Fio do Tenda F3.
+O Tenda F3 deve selecionar o SSID de 2,4 GHz da ONT principal.
+A senha da rede principal deve ser informada no Tenda F3.","Tenda F3 V2.0 User Guide (PDF), pp. impressas 33–34 — https://www.tendacn.com/api/proxy-pdf?url=https%3A%2F%2Fstatic.tenda.com.cn%2Ftdeweb%2Fdownload%2FF3%2FF3V2.0+User++Guide.pdf"
+28,Tenda,TES7001 / TES7002,Tô instalando um kit powerline Tenda TES7001 / TES7002 para levar internet da ONT até o andar de cima pela rede elétrica. O que preciso observar nas tomadas?,"- Uso de tomadas de parede
+- Preferência pelo mesmo circuito","Os adaptadores powerline devem ser conectados diretamente a tomadas de parede.
+As tomadas devem estar preferencialmente no mesmo circuito elétrico.","Tenda PH6 AV1000 Powerline Adapter Kit User Guide (PDF), pp. impressas 3 e 7 — https://www.tendacn.com/prod/api/download/3048"
+29,Lightera / Furukawa,FK-ONT-G400B/PoE S2,Vou ativar uma ONT Lightera/Furukawa FK-ONT-G400B/PoE S2 em modo bridge. Como funciona a alimentação PoE dela?,"- Fonte de alimentação da ONT
+- PoE de saída","A FK-ONT-G400B/PoE S2 recebe energia da própria fonte.
+As portas Gigabit fornecem energia PoE+ aos equipamentos conectados.","LIGHTERA_LATAM_S.A._FK-ONT-G400B_PoE_S2_1ffec062_8626c544a6d0.pdf, p. 4 | LIGHTERA_LATAM_S.A._FK-ONT-G400B_PoE_S2_1ffec062_8626c544a6d0.pdf, p. 6 | Furukawa FK-ONT-G400B/PoE S2 ET03324 v8 (PDF), pp. 1–3 — https://telcabosb2b.vtexcrm.com.br/DynamicForm/GetFile?dataEntityInstanceId=PD-24ce0354-15c1-11ee-83ab-168ad5951fcb&fileName=8585.pdf"
+30,Lightera / Furukawa,LW110-20BP / LW510-40BP,Qual a diferença prática entre instalar uma ONU Lightera LW110-20BP e uma LW510-40BP no cliente?,"- Diferença entre as portas PoE
+- Montagem da LW510-40BP
+- Alimentação da LW510-40BP","A LW110-20BP oferece duas portas Gigabit com PoE.
+A LW510-40BP oferece portas Gigabit com PoE+.
+A LW510-40BP suporta montagem em trilho DIN.
+A LW510-40BP oferece alimentação redundante.","LIGHTERA_INDUSTRIAL_BRASIL_LTDA_LW110-20BP_5f9553f7_9ba2d9511d27.pdf, p. 1 | LIGHTERA_INDUSTRIAL_BRASIL_LTDA_LW510-40BP_d01df21a_d3084915528c.pdf, p. 1"
+31,FiberHome,HG6145F3 / HG6145D2,Tô instalando uma ONT FiberHome HG6145F3 (Wi-Fi 6) no lugar de uma HG6145D2 antiga. O conector óptico e as portas de rede mantêm o mesmo padrão?,"- Comparação das portas LAN
+- Conferência do polimento óptico","As duas ONTs têm quatro portas LAN Gigabit.
+O polimento do conector óptico deve ser comparado nas fichas das duas unidades antes de reaproveitar o cordão.","Wuhan_FiberHome_International_Technologies_Co._Lt_HG6145F3_13206e5c_75ebe0927443.pdf, p. 3 | Wuhan_FiberHome_International_Technologies_Co._Lt_HG6145D2_475ca89f_f7a23885bb33.pdf, p. 2"
+32,FiberHome,AN6000-15,"No cabeamento de uma OLT chassi FiberHome AN6000-15 na central, qual o cuidado essencial com os cordões ópticos que saem das placas de serviço GPON?","- Polimento compatível com o transceptor
+- Limpeza dos conectores
+- Raio mínimo de curvatura","O polimento do cordão deve corresponder ao transceptor instalado na placa GPON.
+Os conectores devem estar limpos.
+O raio mínimo de curvatura do cordão deve ser respeitado.","Wuhan_FiberHome_International_Technologies_Co._Lt_AN6000-15_3ec25258_e861010bf729.pdf, p. 2 | FIBERX_TELECOM_S.A._XSI-G410-W6_0bcd80e6_1eab0a923bc6.pdf, p. 13"
+33,Chima,SGN8668MVW / SDN7758VACG4,Qual a diferença entre uma ONU Chima da série 'SGN' (como a SGN8668MVW) e uma da série 'SDN' (como a SDN7758VACG4) quando pego no almoxarifado?,"- Padrão PON da SGN8668MVW
+- Padrão PON da SDN7758VACG4","A SGN8668MVW é GPON.
+A SDN7758VACG4 é XPON híbrida.","Shenzhen_Chima_Technologies_Co._Ltd_SGN8668MVW_fa2a7292_046e88c5ccb6.pdf, p. 3 | Shenzhen_Chima_Technologies_Co._Limited_SDN7758VACG4_f7b0e210_a008003efb02.pdf, pp. 1, 4"
+34,Parks / Lootom / Gotech,Fiberlink 102 / FiberLink 102P,Qual a diferença entre a ONU Parks Fiberlink 102 e a FiberLink 102P na hora de instalar no cliente?,"- Padrão PON da 102
+- Padrão PON da 102P","A Fiberlink 102 suporta GPON e EPON.
+A Fiberlink 102P é documentada como GPON.","Lootom_Telcovideo_Network_Wuxi_Co._Ltd_FiberLink_102_d79204db_6181893503a0.pdf, p. 1 | PARKS_S_A_COMUNICAÇÕES_DIGITAIS_FiberLink_102P_a14d1401_b620c27486bc.pdf, p. 1"
+35,Parks,Fiberlink 611 / FiberLink 612,Tô ativando uma ONT Parks Fiberlink 611 (ou 612) com Wi-Fi 6. Como verifico o status do sinal óptico e a sincronização PON nela?,"- Consulta da potência Rx
+- Verificação do registro PON","A potência óptica recebida pode ser consultada no painel de gerência.
+A sincronização pode ser verificada pelo estado de registro PON.
+O estado O5 indica operação normal em GPON.","PARKS_S_A_COMUNICAÇÕES_DIGITAIS_FiberLink_612_aaa04226_ffa032ad7ba8.pdf, pp. 4, 5 | ITU-T G.984.3 (2014), Emenda 1 (2020), PDF, pp. impressas 65–66 (§10.2) — https://www.itu.int/rec/dologin_pub.asp?id=T-REC-G.984.3-202003-I%21Amd1%21PDF-E&lang=f&type=items"
+36,Ubiquiti,UF-LOCO,Vou instalar uma ONU Ubiquiti UFiber Loco (UF-LOCO). Como alimento ela se não veio fonte na caixa e quais opções ela aceita?,"- PoE passivo de 24 V
+- Micro-USB de 5 V","A UF-LOCO aceita PoE passivo de 24 V pela porta Ethernet.
+A UF-LOCO aceita alimentação de 5 V e 1 A pela entrada Micro-USB.","Ubiquiti_Inc._UF-LOCO_a5f8f7e6_c9b9b44b8595.pdf, pp. 3, 15"
+37,Kaon,PG2447 / PG2449,"Na instalação de um gateway GPON Kaon PG2447 ou PG2449, onde fica o botão WPS e para que ele serve na ativação com repetidores Mesh?","- Localização do WPS pelo diagrama
+- Função do WPS no pareamento","Na PG2449, o botão WPS é o item 9 do diagrama do equipamento.
+Na PG2447, a posição do botão WPS deve ser conferida no diagrama da revisão.
+O WPS inicia o pareamento sem fio com um nó mesh compatível.","Kaon_Group_Co._Ltd._PG2449_0c67bc06_e518f4c3ee52.pdf, p. 3"
+38,D-Link,DPN-101G,"Tô instalando uma ONU bridge D-Link DPN-101G. O que significa quando os LEDs POWER e PON estão verdes fixos, mas o LED LAN está apagado?","- Alimentação indicada pelo POWER
+- Registro indicado pelo PON
+- Ausência de enlace LAN","O LED POWER verde fixo indica alimentação.
+O LED PON verde fixo indica registro PON normal.
+O LED LAN apagado indica ausência de enlace Ethernet.","D-Link_Corporation_DPN-101G_0e7035bd_31d1f7070b4b.pdf, p. 9 | D-Link_Corporation_DPN-101G_0e7035bd_31d1f7070b4b.pdf, p. 10"
+39,MikroTik,CCR2004-16G-2S+ / CCR2216-1G-12XS-2XQ,Vou ligar o uplink de uma OLT GPON numa porta SFP+ de 10G de um roteador MikroTik CCR2004-16G-2S+. Preciso forçar a velocidade ou o auto-negotiation funciona direto?,"- Condição para manter o automático
+- Condição para fixar 10 Gb/s","Se o enlace SFP+ subir automaticamente a 10 Gb/s, a velocidade pode permanecer em automático.
+Se o enlace não subir em automático, pode-se fixar 10 Gb/s para módulos compatíveis nas duas pontas.","Mikrotikls_SIA_CCR2004-16G-2S__6e8689f6_93dfa6607eb2.pdf, p. 1"
+40,FiberX / Weal,XSI-G210-W6 / TXW-AX3000,Tô instalando uma ONT Wi-Fi 6 (como a FiberX XSI-G210-W6 ou Weal TXW-AX3000) e o celular antigo do cliente não encontra a rede Wi-Fi unificada (Band Steering). O que faço?,"- Separação das bandas
+- Uso da rede de 2,4 GHz
+- Segurança compatível se necessário","Desativar o Band Steering permite separar os nomes das redes de 2,4 GHz e 5 GHz.
+O celular antigo pode ser conectado à rede de 2,4 GHz.
+Se o celular não aceitar WPA3 exclusivo, a rede deve oferecer um modo de segurança compatível.","FIBERX_TELECOM_S.A._XSI-G210-W6_d66ac220_99a424dc4609.pdf, p. 50 | FIBERX_TELECOM_S.A._XSI-G210-W6_d66ac220_cb2428cbd719.pdf, p. 1"
+41,Geral,Geral (ONT vs ONU),"Na prática de instalação em campo, qual a diferença entre instalar uma ONU bridge simples e uma ONT (HGU) no cliente?","- Função da ONU bridge
+- Função da HGU","Uma ONU bridge entrega a conexão óptica como Ethernet em camada 2.
+Uma ONU bridge depende de um roteador externo para roteamento e Wi-Fi.
+Uma HGU integra terminação óptica e roteamento.
+Uma HGU normalmente também integra Wi-Fi.","Intelbras_S.a._Industria_de_Telecomunicacao_Eletronica_Brasileira_ONU_110_441e7c0e_49873daf4621.pdf, p. 7 | Intelbras_S.a._Industria_de_Telecomunicacao_Eletronica_Brasileira_ONT_140_PoE_a16865f7_af698f12dc2b.pdf, p. 10"
+42,Geral,Geral (Conectores APC vs UPC),"Por que na casa do cliente quase toda ONT usa conector óptico verde (SC/APC), enquanto lá na OLT do POP os módulos SFP usam conector azul (SC/UPC)?","- Efeito do APC na reflexão
+- Escolha pelo polimento da porta","O polimento APC reduz a reflexão de retorno.
+O polimento usado em cada ponta depende da especificação da porta óptica.","Intelbras_S.a._Industria_de_Telecomunicacao_Eletronica_Brasileira_ONU_110_441e7c0e_49873daf4621.pdf, p. 6 | Guangzhou_V-Solution_Telecommunication_Technology_V1600G1-B_d48dd8e2_a3f200690650.pdf, p. 2"
+43,Geral,Geral (Potência Óptica GPON),Qual a faixa de potência óptica (Rx em dBm) considerada saudável na ponta do cliente para eu fechar uma instalação GPON sem risco de retorno técnico?,"- Faixa Rx do modelo
+- Margem de aceitação do provedor","A faixa aceitável de potência Rx depende do modelo da ONT.
+A ONU 110 documenta a faixa de −27 a −8 dBm.
+A aceitação da instalação segue a margem exigida pelo provedor.","Intelbras_S.a._Industria_de_Telecomunicacao_Eletronica_Brasileira_ONU_110_441e7c0e_49873daf4621.pdf, p. 6 | LIGHTERA_INDUSTRIAL_BRASIL_LTDA_LW510-40BP_d01df21a_d3084915528c.pdf, p. 2"
+44,Geral,Geral (Limpeza de Fibra),Como devo limpar corretamente o conector de fibra antes de plugar na ONT do cliente se eu não tiver a caneta cleaner no momento?,"- Material de limpeza
+- Finalização a seco","O conector pode ser limpo com um lenço técnico sem fiapos e álcool isopropílico de alta pureza.
+A limpeza deve terminar em uma parte seca e limpa do lenço.","Intelbras_S.a._Industria_de_Telecomunicacao_Eletronica_Brasileira_ONU_110_441e7c0e_49873daf4621.pdf, p. 4 | Cisco Cleaning Optical Connectors, 78-4025478-01 Rev B (PDF), p. impressa 77 — https://www.cisco.com/c/dam/en/us/td/docs/video/access_edge/Optoelectronics/Prisma_II/78-4025478-01.pdf"
+45,Geral,Geral (Canais Wi-Fi 2.4GHz e 5GHz),"Na instalação de qualquer roteador ou ONT Dual Band, quais canais devo fixar no 2.4 GHz e no 5 GHz para evitar interferência e queda de velocidade?","- Seleção de canal em 2,4 GHz
+- Seleção de canal em 5 GHz","Em 2,4 GHz, deve-se escolher o menos ocupado entre os canais 1, 6 e 11 com 20 MHz de largura.
+Em 5 GHz, deve-se escolher um canal permitido, pouco ocupado e compatível com os dispositivos.","Cisco Wireless RF Reference Guide (PDF), pp. 4–6 — https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/technical-reference/wireless-rf-reference-guide.pdf"
+46,Geral,Geral (Interoperabilidade OLT x ONT),"Posso pegar uma ONT de uma marca (ex: Intelbras, TP-Link ou VSOL) e provisionar numa OLT de outra marca (ex: Huawei, FiberHome ou Datacom)?","- Aceitação de ONT de terceiros
+- Compatibilidade de autenticação
+- Compatibilidade de serviços","É possível provisionar uma ONT de outra marca quando a OLT aceita a unidade.
+A autenticação exigida pela OLT precisa ser compatível.
+Os serviços exigidos precisam funcionar com o perfil OMCI entre os equipamentos.","Intelbras_S.a._Industria_de_Telecomunicacao_Eletronica_Brasileira_ONT_140_PoE_a16865f7_af698f12dc2b.pdf, p. 48 | Intelbras_S.a._Industria_de_Telecomunicacao_Eletronica_Brasileira_WiFiber_AX_1800V_0a169f1b_b3a6588f9297.pdf, p. 61"
+47,Geral,Geral (Splitters e Atenuação),Tô puxando uma derivação na caixa de atendimento e preciso saber de cabeça quanto um splitter óptico balanceado 1x8 e um 1x16 atenuam o sinal.,"- Perda do splitter 1×8
+- Perda do splitter 1×16","A referência FS indica perda de inserção máxima de 10,5 dB para o splitter 1×8 sem conectores.
+A referência FS indica perda de inserção máxima de 13,7 dB para o splitter 1×16 sem conectores.","FS 1U Rack Mount PLC Fiber Splitter Datasheet (PDF), p. 2 — https://resource.fs.com/mall/doc/20230603101118mvh9ob.pdf"
+48,Geral,Geral (Cabos UTP Cat5e vs Cat6),"Numa instalação de plano de 600 Mbps ou 1 Gbps, o cabo UTP Cat5e comum dá conta ou sou obrigado a passar Cat6 até o roteador do cliente?","- Capacidade Gigabit do Cat5e
+- Cat6 opcional","Um enlace Cat5e adequado suporta Gigabit Ethernet até 100 m.
+Cat6 não é obrigatório para esses planos.","Intelbras_S.a._Industria_de_Telecomunicacao_Eletronica_Brasileira_ONT_1420_G_6bdbe575_36ac8d3be08b.pdf, p. 19 | Cisco SFP Modules for Gigabit Ethernet Applications Data Sheet (PDF), p. 7 — https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/gigabit-ethernet-gbic-sfp-modules/datasheet-c78-366584.pdf"
+49,Geral,Geral (Raio de Curvatura e Drop),Qual o cuidado principal ao passar o cabo drop flat dentro de conduítes e rodapés na casa do cliente para não matar o sinal óptico?,"- Raio mínimo de curvatura
+- Proteção contra esmagamento","O cabo drop deve respeitar o raio mínimo de curvatura especificado pelo fabricante.
+O cabo drop deve ser protegido contra esmagamento.","FIBERX_TELECOM_S.A._XSI-G410-W6_0bcd80e6_1eab0a923bc6.pdf, p. 13"
+50,Geral,Geral (Estados GPON O1–O5),"Quando olho na OLT ou no diagnóstico da ONT e vejo o status preso em 'O2-O3' ou 'O4' em vez de 'O5', o que isso indica na ativação?","- Significado de O2
+- Significado de O3
+- Significado de O4
+- Significado de O5","O2 indica espera pelos parâmetros de ativação da OLT.
+O3 indica a fase de identificação pelo número de série.
+O4 indica ranging.
+O5 indica operação normal.","ITU-T G.984.3 (2014), Emenda 1 (2020), PDF, pp. impressas 65–66 (§10.2) — https://www.itu.int/rec/dologin_pub.asp?id=T-REC-G.984.3-202003-I%21Amd1%21PDF-E&lang=f&type=items"

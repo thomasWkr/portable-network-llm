@@ -17,6 +17,7 @@ def main():
     parser.add_argument('--config', default='configs/llms.json')
     parser.add_argument('--run-label', required=True, help='For example s10-lite-proot or s20-proot')
     parser.add_argument('--output', default='data/runs/experiment')
+    parser.add_argument('--resume-experiment-id', help='Resume an existing benchmark across controller revisions')
     parser.add_argument('--model-dir', default='data/llm')
     parser.add_argument('--server-bin', default='.runtime/llama.cpp/build/bin/llama-server')
     parser.add_argument('--repeats', type=int, default=3)
@@ -73,6 +74,8 @@ def main():
                        '--threads', str(args.threads), '--top-k', str(args.top_k), '--cooldown', str(args.cooldown)]
             if args.battery_file:
                 command += ['--battery-file', args.battery_file]
+            if args.resume_experiment_id:
+                command += ['--resume-experiment-id', args.resume_experiment_id]
             if args.no_rag:
                 command.append('--no-rag')
             if args.include_equipment_model:

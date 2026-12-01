@@ -19,8 +19,10 @@ def pack(args):
     from llm_controller import DEFAULT_QUESTION_FILES, read_questions
     from rag_pipeline import digest_file
     presets = json.loads(Path(args.config).read_text())
-    selected = list(presets) if args.all_llms or args.llms == 'all' else args.llms.split(',')
-    if not selected:
+    selected = []
+    if not args.no_llms:
+        selected = list(presets) if args.all_llms or args.llms == 'all' else args.llms.split(',')
+    if not selected and not args.no_llms:
         raise ValueError('No model presets configured')
     unknown = [key for key in selected if key not in presets]
     if unknown:
@@ -80,6 +82,7 @@ def main():
     models = package.add_mutually_exclusive_group()
     models.add_argument('--llms', default='qwen3.5-0.8b', help='Comma-separated prepared presets, or all')
     models.add_argument('--all-llms', action='store_true', help='Pack every preset in the model config')
+    models.add_argument('--no-llms', action='store_true', help='Use the GGUF weights already on the phone')
     package.add_argument('--config', default='configs/llms.json')
     package.add_argument('--index', default='data/rag')
     package.add_argument('--model-dir', default='data/llm')

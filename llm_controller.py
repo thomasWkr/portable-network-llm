@@ -402,6 +402,18 @@ def render_answer(raw, evidence, no_rag=False):
                               'semantic_support_verified': False}
 
 
+def experiment_signature(config):
+    stable = {key: value for key, value in config.items()
+              if key not in ('server_props', 'model_artifact', 'controller_initialization_ms')}
+    stable['device'] = {key: value for key, value in config['device'].items()
+                        if key != 'mem_total_kib'}
+    artifact = config['model_artifact']
+    stable['model_sha256'] = artifact['sha256'] if artifact else config['model_id']
+    stable['runtime_sha256'] = (artifact['runtime_sha256'] if artifact
+                                else config['server_props'].get('build_info'))
+    return stable
+
+
 class Controller:
     def __init__(self, client, retriever, args, server=None):
         self.client, self.retriever, self.args, self.server = client, retriever, args, server
@@ -427,9 +439,7 @@ class Controller:
                            'include_equipment_model': args.include_equipment_model,
                            'filter_rag_by_equipment_model': args.filter_rag_by_equipment_model,
                            'device': self.device, 'server_props': self.props}
-        stable = {key: value for key, value in self.run_config.items() if key not in ('server_props', 'model_artifact')}
-        stable['model_sha256'] = server.info['sha256'] if server else self.model_id
-        stable['runtime_sha256'] = server.info['runtime_sha256'] if server else self.props.get('build_info')
+        stable = experiment_signature(self.run_config)
         self.experiment_id = hashlib.sha256(json.dumps(stable, sort_keys=True).encode()).hexdigest()[:20]
 
     def answer(self, question, equipment_model=None):
@@ -480,6 +490,8 @@ def benchmark(controller, args):
     questions = read_questions(args.questions)
     question_set = Path(args.questions).stem
     completed = set()
+    resume_id = getattr(args, 'resume_experiment_id', None)
+    resume_validated = False
     failures = 0
     server = getattr(controller, 'server', None)
 
@@ -498,46 +510,63 @@ def benchmark(controller, args):
                 continue
             if (row.get('status') == 'ok' and not row.get('warmup')
                     and row.get('question_set') == question_set):
+                if resume_id and row.get('experiment_id') == resume_id and not resume_validated:
+                    previous = experiment_signature(row['config'])
+                    current = experiment_signature(controller.run_config)
+                    previous.pop('controller_sha256', None)
+                    current.pop('controller_sha256', None)
+                    if previous != current:
+                        raise ValueError(f'Experiment {resume_id} has different benchmark settings')
+                    resume_validated = True
                 completed.add((row.get('experiment_id'), row.get('question_id'), row.get('question_sha256'),
                                row.get('repeat'), row.get('equipment_model')))
-    for number in range(args.warmup):
-        extra = equipment_input(questions[0])
-        record = controller.answer(questions[0]['question'], **extra)
-        record.update(warmup=True, question_set=question_set, question_id=questions[0]['id'], repeat=number, **extra)
-        append_record(args.log, record)
+    if resume_id:
+        if not resume_validated:
+            raise ValueError(f'No successful results for experiment {resume_id} in {args.log}')
+        controller.experiment_id = resume_id
+    pending = []
     for repeat in range(args.repeats):
         order = list(questions)
         random.Random(args.seed + repeat).shuffle(order)
         for row in order:
             question_hash = hashlib.sha256(row['question'].encode()).hexdigest()
             extra = equipment_input(row)
-            if (controller.experiment_id, row['id'], question_hash, repeat, extra.get('equipment_model')) in completed:
-                continue
-            server_exit = None
-            try:
-                record = controller.answer(row['question'], **extra)
-            except Exception as exc:
-                failures += 1
-                server_exit = server.exit_reason() if server else None
-                error = str(exc)
-                if server_exit and server_exit != error:
-                    error = f'{error}. {server_exit}'
-                if server_exit:
-                    LOG.error('Question %s failed: %s', row['id'], error)
-                else:
-                    LOG.exception('Question %s failed', row['id'])
-                record = {'timestamp': utc_now(), 'status': 'error', 'error': error,
-                          'experiment_id': controller.experiment_id, 'question': row['question'],
-                          'config': controller.run_config}
-            # Reference answers and grading criteria are used only for scoring.
-            record.update(question_set=question_set, question_id=row['id'], question_sha256=question_hash,
-                          repeat=repeat, gold=row['gold'], warmup=False, **extra)
-            append_record(args.log, record)
-            print(f'{row["id"]} repeat={repeat}: {record["status"]}', flush=True)
+            if (controller.experiment_id, row['id'], question_hash, repeat, extra.get('equipment_model')) not in completed:
+                pending.append((repeat, row, question_hash, extra))
+    print(f'{question_set}: experiment {controller.experiment_id}, {len(pending)} pending', flush=True)
+    if not pending:
+        return 0
+    for number in range(args.warmup):
+        extra = equipment_input(questions[0])
+        record = controller.answer(questions[0]['question'], **extra)
+        record.update(warmup=True, question_set=question_set, question_id=questions[0]['id'], repeat=number, **extra)
+        append_record(args.log, record)
+    for repeat, row, question_hash, extra in pending:
+        server_exit = None
+        try:
+            record = controller.answer(row['question'], **extra)
+        except Exception as exc:
+            failures += 1
+            server_exit = server.exit_reason() if server else None
+            error = str(exc)
+            if server_exit and server_exit != error:
+                error = f'{error}. {server_exit}'
             if server_exit:
-                return failures
-            if args.cooldown:
-                time.sleep(args.cooldown)
+                LOG.error('Question %s failed: %s', row['id'], error)
+            else:
+                LOG.exception('Question %s failed', row['id'])
+            record = {'timestamp': utc_now(), 'status': 'error', 'error': error,
+                      'experiment_id': controller.experiment_id, 'question': row['question'],
+                      'config': controller.run_config}
+        # Reference answers and grading criteria are used only for scoring.
+        record.update(question_set=question_set, question_id=row['id'], question_sha256=question_hash,
+                      repeat=repeat, gold=row['gold'], warmup=False, **extra)
+        append_record(args.log, record)
+        print(f'{row["id"]} repeat={repeat}: {record["status"]}', flush=True)
+        if server_exit:
+            return failures
+        if args.cooldown:
+            time.sleep(args.cooldown)
     return failures
 
 
@@ -567,6 +596,7 @@ def main(argv=None):
     parser.add_argument('--battery-max-age', type=float, default=5)
     parser.add_argument('--battery-current-unit', choices=['uA', 'mA'], default='uA')
     parser.add_argument('--run-label', default='prototype')
+    parser.add_argument('--resume-experiment-id', help='Resume an existing benchmark across controller revisions')
     parser.add_argument('--log', default='data/runs/answers.jsonl')
     parser.add_argument('--json', action='store_true')
     parser.add_argument('--questions', help='Benchmark CSV/JSON/JSONL with id and question (or pergunta); other fields are grading metadata')

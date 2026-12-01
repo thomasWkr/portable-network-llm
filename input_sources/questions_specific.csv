@@ -1,0 +1,260 @@
+﻿id,fabricante_alvo,modelo_alvo,question,esperado_completude,resposta_ideal,citacoes_pdf
+1,Intelbras,ONU 110,O LED PON da ONU 110 Intelbras fica piscando e o LOS está apagado. O que verifico no cadastro da ONU na OLT antes de trocar a fibra?,"- Porta PON
+- Identificador da ONU
+- Autenticação
+- Perfil de serviço","A porta PON cadastrada deve corresponder à porta em que a ONU foi descoberta.
+O número de série e o Vendor ID devem corresponder ao identificador lido pela OLT.
+O cadastro deve usar o método de autenticação configurado na OLT.
+O perfil de serviço correto deve estar associado à ONU.","Intelbras_S.a._Industria_de_Telecomunicacao_Eletronica_Brasileira_ONU_110_441e7c0e_49873daf4621.pdf, p. 8 | Intelbras_S.a._Industria_de_Telecomunicacao_Eletronica_Brasileira_ONU_110_441e7c0e_49873daf4621.pdf, p. 17 | Intelbras_S.a._Industria_de_Telecomunicacao_Eletronica_Brasileira_ONU_110_441e7c0e_49873daf4621.pdf, p. 15"
+2,Intelbras,ONU 110,Medi −29 dBm na entrada da ONU 110 Intelbras com um medidor óptico. Como essa leitura se compara à faixa do manual e onde começo a procurar perda no drop?,"- Comparação com o limite Rx
+- Inspeção do drop
+- Comparação de potência nas pontas","Uma leitura de −29 dBm fica 2 dB abaixo do limite inferior de −27 dBm da ONU 110.
+A inspeção deve começar pelos conectores SC/APC e pelas dobras ou esmagamentos do drop.
+A comparação da potência na CTO e na tomada óptica ajuda a localizar a perda.","Intelbras_S.a._Industria_de_Telecomunicacao_Eletronica_Brasileira_ONU_110_441e7c0e_49873daf4621.pdf, p. 9 | Intelbras_S.a._Industria_de_Telecomunicacao_Eletronica_Brasileira_ONU_110_441e7c0e_49873daf4621.pdf, p. 6"
+3,Intelbras,ONU 110,Vou reaproveitar a ONU 110 Intelbras em um cliente que sairá de uma V-SOL V1600D4-DP e passará para uma V1600G1-B. O que muda no padrão PON e quais dados de cadastro preciso confirmar na OLT nova?,"- Mudança de EPON para GPON
+- Porta de destino
+- Identificador da ONU
+- Autenticação","A V1600D4-DP opera em EPON.
+A V1600G1-B opera em GPON.
+O cadastro na nova OLT deve usar a porta GPON de destino.
+O número de série e o Vendor ID devem corresponder aos lidos pela nova OLT.
+O método de autenticação deve corresponder ao exigido na nova OLT.","Guangzhou_V-Solution_Telecommunication_Technology_CO._Ltd_V1600D4-DP_2558c2bc_b7a9da9ba54d.pdf, p. 1 | Intelbras_S.a._Industria_de_Telecomunicacao_Eletronica_Brasileira_ONU_110_441e7c0e_49873daf4621.pdf, p. 15 | Guangzhou_V-Solution_Telecommunication_Technology_V1600G1-B_d48dd8e2_a3f200690650.pdf, pp. 1, 2"
+4,Intelbras,ONU 110,A ONU 110 Intelbras vai ficar em bridge e o Archer AX10 vai fazer PPPoE. Em qual porta conecto o cabo e como confirmo se a VLAN de internet chega marcada à WAN do roteador?,"- Ligação LAN–WAN
+- VID da internet
+- Verificação da tag na WAN","A LAN da ONU 110 deve ser conectada à WAN do Archer AX10.
+O perfil de serviço da OLT deve indicar o VID da internet.
+A configuração da bridge deve indicar se a LAN preserva ou remove a tag.
+Uma captura no enlace WAN pode confirmar a presença do VID esperado.","Intelbras_S.a._Industria_de_Telecomunicacao_Eletronica_Brasileira_ONU_110_441e7c0e_49873daf4621.pdf, p. 7 | TP-LINK_Technologies_Co._Ltd._Archer_AX10_aa67de83_6c4d5cd541c6.pdf, p. 8 | Intelbras_S.a._Industria_de_Telecomunicacao_Eletronica_Brasileira_ONU_110_441e7c0e_49873daf4621.pdf, p. 10 | TP-Link Archer AX10 V3 User Guide (PDF), pp. 20–21 e 98 — https://static.tp-link.com/upload/manual/2024/202406/20240605/1910013635_Archer%20AX10%203.0_UG_V1.pdf"
+5,Intelbras,ONU 110,Na CTO entregaram um cordão SC/UPC para instalar a ONU 110 Intelbras. Qual polimento a porta da ONU exige e o que devo conferir no outro extremo antes de ligar?,"- Polimento na ONU
+- Polimento na outra ponta","A porta óptica da ONU 110 exige SC/APC.
+O conector da outra ponta deve corresponder ao polimento da tomada ou do adaptador usado.","Intelbras_S.a._Industria_de_Telecomunicacao_Eletronica_Brasileira_ONU_110_441e7c0e_49873daf4621.pdf, p. 9 | Intelbras_S.a._Industria_de_Telecomunicacao_Eletronica_Brasileira_ONU_110_441e7c0e_49873daf4621.pdf, p. 6"
+6,Intelbras,ONT 140 PoE,"A ONT 140 PoE Intelbras veio em SFU e o cliente quer que ela faça NAT, sem roteador separado. Para qual modo devo mudar e que parâmetros da WAN preciso pedir à equipe da OLT?","- Modo HGU
+- Tipo de WAN
+- VLAN quando aplicável
+- Dados de conexão","O modo HGU permite à ONT fazer NAT.
+A equipe da OLT deve informar o tipo de conexão WAN.
+A equipe da OLT deve informar o VID, se houver VLAN.
+Uma WAN PPPoE requer as credenciais do provedor.
+Uma WAN IPoE requer o método de endereçamento do provedor.","Intelbras_S.a._Industria_de_Telecomunicacao_Eletronica_Brasileira_ONT_140_PoE_a16865f7_af698f12dc2b.pdf, p. 10 | Intelbras_S.a._Industria_de_Telecomunicacao_Eletronica_Brasileira_ONT_140_PoE_a16865f7_af698f12dc2b.pdf, p. 15 | Intelbras_S.a._Industria_de_Telecomunicacao_Eletronica_Brasileira_ONT_140_PoE_a16865f7_af698f12dc2b.pdf, p. 16"
+7,Intelbras,ONT 140 PoE,"Consigo abrir a interface web da ONT 140 PoE pela LAN, mas não pelo CPE-MGR da OLT Intelbras. Qual VLAN de gerenciamento vem documentada e onde confiro se ela foi entregue?","- VLAN 7
+- Verificação no perfil da OLT","A VLAN padrão documentada para o CPE-MGR é a VLAN 7.
+A entrega dessa VLAN deve ser conferida no perfil aplicado à ONT na OLT.","Intelbras_S.a._Industria_de_Telecomunicacao_Eletronica_Brasileira_ONT_140_PoE_a16865f7_af698f12dc2b.pdf, p. 8"
+8,Intelbras,ONT 140 PoE,Vou ligar um AP 802.3at e uma câmera 802.3af nas portas da ONT 140 PoE Intelbras. O que confiro na ONT e na fonte para dimensionar a alimentação dos dois?,"- Especificação da fonte
+- Limite PoE por porta
+- Orçamento PoE total","A fonte deve atender à tensão e à corrente especificadas para a ONT.
+O consumo máximo de cada dispositivo deve caber no limite PoE da respectiva porta.
+A soma dos consumos deve caber no orçamento PoE total da ONT com a fonte usada.","Intelbras_S.a._Industria_de_Telecomunicacao_Eletronica_Brasileira_ONT_140_PoE_a16865f7_af698f12dc2b.pdf, p. 2 | Intelbras_S.a._Industria_de_Telecomunicacao_Eletronica_Brasileira_ONT_140_PoE_a16865f7_af698f12dc2b.pdf, p. 7"
+9,Intelbras,ONT 1420 G,Chega uma VLAN de dados marcada na ONT 1420 G Intelbras e o equipamento do cliente espera quadros sem tag. Que função da ONT posso usar e qual entrega tenho de confirmar na OLT?,"- Remoção da tag na LAN
+- VID e serviço na OLT
+- Associação à porta de destino","A tag da VLAN de dados deve ser removida na saída da porta LAN da ONT.
+O perfil da OLT deve entregar à ONT o serviço com o VID de dados esperado.
+A entrega deve estar associada à porta LAN de destino.","Intelbras_S.a._Industria_de_Telecomunicacao_Eletronica_Brasileira_ONT_1420_G_6bdbe575_e16bd002f08b.pdf, p. 3 | Intelbras_S.a._Industria_de_Telecomunicacao_Eletronica_Brasileira_ONT_1420_G_6bdbe575_36ac8d3be08b.pdf, p. 19"
+10,Intelbras,ONT 121 W,"Na ONT 121 W Intelbras, quero entregar internet roteada para o assinante e deixar uma porta LAN em bridge para outro serviço. Como o manual descreve a associação das portas LAN com as interfaces WAN?","- Separação de LAN por VLAN
+- Associação à WAN bridge
+- Associação à WAN roteada","A opção Separar LAN por VLAN permite vincular portas LAN a interfaces WAN distintas.
+A porta reservada para o outro serviço deve ser vinculada à WAN em bridge.
+A porta usada para a internet deve ser vinculada à WAN roteada.","Intelbras_S.a._Industria_de_Telecomunicacao_Eletronica_Brasileira_ONT_121_W_78869609_01640b0667ea.pdf, pp. 9, 10"
+11,Intelbras,ONT 121 W,A ONT 121 W Intelbras já registrou na OLT. Neste bairro o provedor usa IPoE com DHCP. Qual modo de WAN seleciono na ONT e como verifico se ela recebeu endereço?,"- WAN IPoE
+- Endereçamento DHCP
+- Verificação do IP no status","O tipo de conexão WAN deve ser IPoE.
+O tipo de endereçamento da WAN deve ser DHCP.
+O menu Status mostra se a WAN recebeu um endereço IP.","Intelbras_S.a._Industria_de_Telecomunicacao_Eletronica_Brasileira_ONT_121_W_78869609_01640b0667ea.pdf, p. 12 | Intelbras_S.a._Industria_de_Telecomunicacao_Eletronica_Brasileira_ONT_121_W_78869609_01640b0667ea.pdf, p. 10"
+12,Intelbras,WiFiber AX1800V,A Intelbras WiFiber AX1800V será instalada numa rede que tem portas GPON e EPON no mesmo POP. Que informação preciso receber sobre a porta de destino e o que verifico no status PON antes de configurar a WAN?,"- Padrão da porta de destino
+- Modo PON ativo
+- Estado de registro","O NOC deve informar a porta de destino e se ela opera em GPON ou EPON.
+O modo PON ativo da ONT deve corresponder ao padrão da porta.
+O status PON deve indicar que a ONT está registrada.","Intelbras_S.a._Industria_de_Telecomunicacao_Eletronica_Brasileira_WiFiber_AX_1800V_0a169f1b_b3a6588f9297.pdf, p. 2 | Intelbras_S.a._Industria_de_Telecomunicacao_Eletronica_Brasileira_WiFiber_AX_1800V_0a169f1b_b3a6588f9297.pdf, p. 10"
+13,TP-Link,XZ005-G6,"Na rede EPON da V-SOL V1600D4-DP, tenho uma TP-Link XZ000-G3 e uma XZ005-G6 na bolsa. Qual delas é candidata para esta porta e que cadastro ainda preciso validar?","- XZ005-G6 para EPON
+- Identificador de cadastro
+- Compatibilidade do perfil","A XZ005-G6 é a candidata porque suporta EPON.
+O cadastro deve usar o identificador exigido pela OLT no modo EPON.
+O perfil de serviço deve ser compatível com a ONU.","TP-LINK_Technologies_Co._Ltd._XZ005-G6_fa3a6d87_fe492500c2ce.pdf, p. 3 | Guangzhou_V-Solution_Telecommunication_Technology_CO._Ltd_V1600D4-DP_2558c2bc_b7a9da9ba54d.pdf, p. 2 | TP-LINK_Technologies_Co._Ltd._XZ000-G3_75c56821_a028ec9706f6.pdf, p. 3"
+14,TP-Link,XZ000-G3,"A TP-Link XZ000-G3 recebe sinal na DS-P7001-08, mas não conclui a ativação. O que devo cruzar entre o número de série e a senha da ONU e o método de autenticação configurado na OLT?","- Método de autenticação
+- Comparação do serial e da senha conforme o método","O método de autenticação da porta deve ser conferido na DS-P7001-08.
+Se o método usar número de série, o serial lido deve corresponder ao cadastrado.
+Se o método exigir senha, a senha da ONU deve corresponder à cadastrada.","TP-LINK_Technologies_Co._Ltd._XZ000-G3_75c56821_a028ec9706f6.pdf, p. 3 | TP-LINK_Technologies_Co._Ltd._DS-P7001-08_21e51d53_063bb6eece05.pdf, p. 2"
+15,TP-Link,XZ005-G6,"A TP-Link XZ005-G6 tem LAN de 2,5 GbE e foi ligada a um Archer AX10. Qual porta do conjunto limita a velocidade do teste cabeado e o que devo conferir na negociação Ethernet?","- WAN Gigabit como limite
+- Taxa e duplex negociados","A porta WAN Gigabit do Archer AX10 limita o enlace a 1 Gb/s nominal.
+O enlace entre a ONU e o roteador deve negociar a 1 Gb/s em full duplex.","TP-LINK_Technologies_Co._Ltd._XZ005-G6_fa3a6d87_fe492500c2ce.pdf, p. 1 | TP-LINK_Technologies_Co._Ltd._Archer_AX10_aa67de83_6c4d5cd541c6.pdf, p. 7"
+16,TP-Link,XZ000-G3,"A XZ000-G3 está cadastrada na DS-P7001-08, mas o roteador atrás dela não recebe resposta à descoberta PPPoE. Como verifico se o perfil da OLT e o modo de VLAN da ONU estão entregando a tag esperada?","- VID no perfil da OLT
+- Modo de VLAN na ONU
+- Tag esperada na WAN","O perfil da DS-P7001-08 deve indicar o VID do serviço de internet.
+O modo de VLAN da XZ000-G3 deve preservar, adicionar ou remover a tag conforme a entrega esperada.
+A marcação na WAN do roteador deve corresponder à entrega efetiva da ONU.","TP-LINK_Technologies_Co._Ltd._DS-P7001-08_21e51d53_063bb6eece05.pdf, p. 2 | TP-LINK_Technologies_Co._Ltd._XZ000-G3_75c56821_a028ec9706f6.pdf, p. 3"
+17,TP-Link,XC220-G3v,"A internet funciona no XC220-G3v ligado à DS-P7001-08, mas o telefone na porta FXS não dá linha. Quais parâmetros de voz confiro no perfil da OLT e quais verifico na conta SIP do roteador?","- Entrega da VLAN de voz
+- Servidor SIP
+- Credenciais SIP
+- Registro e vínculo à FXS","O perfil da OLT deve entregar a VLAN de voz à WAN de voz da ONT.
+A WAN de voz deve alcançar o servidor SIP.
+A conta SIP deve apontar para o servidor ou proxy correto.
+As credenciais SIP devem corresponder às fornecidas pelo provedor.
+A conta SIP deve estar registrada.
+A conta SIP deve estar vinculada à porta FXS usada.","TP-LINK_Technologies_Co._Ltd._XC220-G3v_bf461138_1d27860539e7.pdf, p. 3 | TP-LINK_Technologies_Co._Ltd._DS-P7001-08_21e51d53_063bb6eece05.pdf, p. 2"
+18,TP-Link,XX530v,O drop óptico do cliente ainda não está pronto. Posso testar o TP-Link XX530v em uma entrega Ethernet temporária e qual porta do equipamento devo usar?,"- Suporte a WAN Ethernet
+- Porta RJ45 WAN/LAN","O teste por Ethernet é possível se o firmware oferecer o modo WAN Ethernet.
+A entrega temporária deve ser conectada à porta RJ45 WAN/LAN Gigabit do XX530v.","TP-LINK_Technologies_Co._Ltd._XX530v_bff6642c_ef651dc19443.pdf, p. 3"
+19,TP-Link,XX530v,"O XX530v voltou a navegar depois que foi registrado na DS-P7001-08, mas o perfil gerenciado de Wi-Fi não apareceu. O que verifico no provisionamento OMCI e o que devo confirmar no ACS TR-069 do provedor?","- Conectividade de gestão via OMCI
+- Identificação da ONT no ACS
+- Aplicação do perfil Wi-Fi","O perfil OMCI deve provisionar a conectividade de gerenciamento da ONT.
+A ONT deve enviar o Inform ao ACS.
+O ACS deve associar o serial da ONT ao cliente correto.
+O perfil Wi-Fi deve ser aplicado pelo ACS via TR-069.","TP-LINK_Technologies_Co._Ltd._XX530v_bff6642c_ef651dc19443.pdf, p. 1 | TP-LINK_Technologies_Co._Ltd._DS-P7001-08_21e51d53_063bb6eece05.pdf, p. 2"
+20,TP-Link,Archer AX10,O Archer AX10 já está navegando por PPPoE e vou instalar um satélite em outro cômodo. Que suporte preciso confirmar no satélite e na revisão do AX10 antes de prometer uma rede EasyMesh?,"- Suporte EasyMesh na revisão e no firmware
+- Satélite compatível
+- Backhaul compatível","A revisão de hardware do Archer AX10 deve suportar EasyMesh com o firmware instalado.
+O satélite deve ser compatível com o papel de agente EasyMesh.
+O satélite deve suportar o tipo de interligação desejado.","TP-LINK_Technologies_Co._Ltd._Archer_AX10_aa67de83_6c4d5cd541c6.pdf, p. 4"
+21,TP-Link,Archer AX10,"Vou ligar um Archer AX10 à Nokia G-010G-Q em bridge, mas recebi uma ordem sem indicar se a entrega é PPPoE ou IPoE. Onde devo confirmar essa informação e como ela muda a configuração da WAN?","- Confirmação com o NOC ou na ordem
+- Configuração PPPoE
+- Configuração IPoE","O tipo de entrega deve ser confirmado com o NOC ou na ordem de serviço.
+Em PPPoE, a WAN deve usar as credenciais do provedor.
+Em IPoE com DHCP, a WAN deve usar IP dinâmico.
+Em IPoE com parâmetros fixos, a WAN deve usar os dados fornecidos pelo provedor.","TP-LINK_Technologies_Co._Ltd._Archer_AX10_aa67de83_6c4d5cd541c6.pdf, p. 8 | Nokia_Solutions_and_Networks_Oy_G-010G-Q_0bd762b7_a7241ddce06c.pdf, p. 1 | TP-LINK_Technologies_Co._Ltd._Archer_AX10_aa67de83_6c4d5cd541c6.pdf, p. 7"
+22,D-Link,DIR-X5460,O assinante passou para um plano acima de 1 Gbit/s e usa uma XZ005-G6 com um D-Link DIR-X5460. O que a especificação da WAN do DIR-X5460 permite concluir sobre a velocidade de um teste de internet?,"- WAN Gigabit
+- Limite nominal do teste","A porta WAN do DIR-X5460 é Gigabit Ethernet.
+Um teste de internet por essa WAN fica limitado a 1 Gb/s nominal.","D-Link_Corporation_DIR-X5460_b10fa3db_c2754a48a8a3.pdf, p. 3 | TP-LINK_Technologies_Co._Ltd._XZ005-G6_fa3a6d87_fe492500c2ce.pdf, p. 1"
+23,Tenda,W18E,"Tenho duas XZ000-G3 ligadas a WANs distintas de um Tenda W18E, mas ambas estão na mesma DS-P7001-08. Que falha o teste de failover do roteador consegue simular e que ponto comum ainda pode derrubar os dois acessos?","- Perda de uma WAN
+- DS-P7001-08 como ponto comum","O teste de failover simula a perda de um dos enlaces WAN individuais.
+Uma falha comum na DS-P7001-08 pode interromper os dois acessos.","TP-LINK_Technologies_Co._Ltd._DS-P7001-08_21e51d53_063bb6eece05.pdf, p. 2 | Shenzhen_Tenda_Technology_Co._Ltd._W18E_88d777d6_1ce1caa5f65c.pdf, p. 3"
+24,Nokia,G-1426G-F,"Na Nokia G-1426G-F, o LINK já indica enlace GPON, mas o LED INTERNET continua piscando. Que etapa indica esse LED e o que confiro antes de pedir novo cadastro da ONT?","- Significado do LED INTERNET piscando
+- Parâmetros da WAN","O LED INTERNET piscando indica que a conexão PPPoE ou DHCP está em andamento.
+O tipo de WAN deve corresponder à entrega do provedor.
+O VID da WAN deve corresponder ao da internet.
+As credenciais devem ser verificadas se o serviço usar PPPoE.","Nokia_Solutions_and_Networks_Oy_G-1426G-F_871012af_bc11fdf3527a.pdf, p. 5 | Nokia_Solutions_and_Networks_Oy_G-1426G-F_871012af_bc11fdf3527a.pdf, p. 4"
+25,Nokia,G-1426G-F,A Nokia G-1426G-F foi configurada em bridge e o LED INTERNET está apagado. Onde devo testar a sessão WAN para saber se a entrega do provedor está funcionando?,"- Teste na WAN do roteador ou firewall
+- Sessão conforme a entrega","A sessão deve ser testada na WAN do roteador ou firewall ligado à LAN em bridge.
+O roteador ou firewall deve estabelecer a sessão PPPoE ou receber IP por DHCP conforme o serviço contratado.","Nokia_Solutions_and_Networks_Oy_G-1426G-F_871012af_bc11fdf3527a.pdf, p. 5 | Nokia_Solutions_and_Networks_Oy_G-1426G-F_871012af_bc11fdf3527a.pdf, p. 4"
+26,Nokia,G-1426G-F,"Na Nokia G-1426G-F, o cliente enxerga o Wi-Fi de 2,4 GHz mas não o de 5 GHz. Que informações da banda de 5 GHz posso consultar no equipamento antes de alterar o perfil?","- Estado do rádio de 5 GHz
+- Canal e largura
+- Anúncio do SSID","O painel permite verificar se o rádio de 5 GHz está habilitado.
+O painel mostra o canal e a largura configurados para 5 GHz.
+O painel permite conferir se o SSID de 5 GHz é anunciado ou compartilhado com a banda de 2,4 GHz.","Nokia_Solutions_and_Networks_Oy_G-1426G-F_871012af_bc11fdf3527a.pdf, p. 7 | Nokia_Solutions_and_Networks_Oy_G-1426G-F_871012af_bc11fdf3527a.pdf, p. 4"
+27,FiberHome,HG6145F3,"A FiberHome HG6145F3 enxerga sinal no AN6000-15, mas o cadastro do cliente é por LOID. Que dado preciso confirmar na ordem e que tipo de placa ou porta devo validar primeiro?","- LOID e senha quando exigida
+- Porta com GPON","O LOID da ordem deve corresponder ao cadastrado na OLT.
+A senha deve coincidir se for exigida pelo método de autenticação.
+A porta da placa do AN6000-15 deve operar em GPON.","Wuhan_FiberHome_International_Technologies_Co._Lt_HG6145F3_13206e5c_75ebe0927443.pdf, p. 3 | Wuhan_FiberHome_International_Technologies_Co._Lt_AN6000-15_3ec25258_e861010bf729.pdf, p. 2"
+28,FiberHome,HG6145F3,A HG6145F3 registrou no AN6000-15 e o perfil do cliente exige VLAN transparente em uma LAN. Que modo da ONT e que configuração do serviço na OLT precisam ser conferidos juntos?,"- Modo transparente na ONT
+- Vínculo do serviço na OLT
+- Preservação da tag","A LAN da HG6145F3 deve usar o modo VLAN transparente.
+O fluxo de serviço da OLT deve estar vinculado à ONU e à LAN corretas.
+As regras da OLT devem preservar a tag esperada na entrega.","Wuhan_FiberHome_International_Technologies_Co._Lt_HG6145F3_13206e5c_75ebe0927443.pdf, p. 3 | Wuhan_FiberHome_International_Technologies_Co._Lt_AN6000-15_3ec25258_e861010bf729.pdf, p. 1"
+29,FiberHome,HG6145D2,"A FiberHome HG6145D2 registrou normalmente, mas não navega. Como uso os testes de simulação PPPoE ou DHCP previstos na ficha para investigar o problema antes de mexer na fibra?","- Protocolo e VLAN do serviço
+- Resultado PPPoE
+- Resultado DHCP","A simulação na HG6145D2 deve usar o protocolo do serviço na VLAN do cliente.
+Na simulação PPPoE, deve-se verificar se o concentrador responde e autentica.
+Na simulação DHCP, deve-se verificar se o servidor concede um endereço.","Wuhan_FiberHome_International_Technologies_Co._Lt_HG6145D2_475ca89f_f7a23885bb33.pdf, p. 4"
+30,FiberHome,HG6142HT,"Vou trocar uma FiberHome HG6145D2 por uma HG6142HT num cliente que quer validar a Ethernet de 2,5 Gbit/s. Qual porta devo usar no teste local e o que o enlace GPON ainda limita num teste pela internet?","- Porta de 2,5 GbE
+- Capacidade compartilhada do GPON","O teste local deve usar a porta de 2,5 GbE da HG6142HT.
+O teste pela internet continua sujeito à capacidade compartilhada do enlace GPON.","Wuhan_FiberHome_International_Technologies_Co._Lt_HG6145D2_475ca89f_f7a23885bb33.pdf, p. 2 | Wuhan_FiberHome_International_Technologies_Co._Lt_HG6142HT_627d229d_c1380835978e.pdf, p. 2 | ITU-T G.984.3 (2014), Emenda 1 (2020), PDF, pp. impressas 65–66 (§10.2) — https://www.itu.int/rec/dologin_pub.asp?id=T-REC-G.984.3-202003-I%21Amd1%21PDF-E&lang=f&type=items"
+31,FiberHome,AN6000-15,O chassi FiberHome AN6000-15 receberá uma Datacom DM987-1010 para um novo serviço e já atende clientes com HG6145F3. Que detalhe da placa ou porta preciso conferir antes de concluir que GPON e XGS-PON podem coexistir?,"- Porta combo GPON/XGS-PON
+- Óptica compatível","Para coexistência na mesma porta, a placa instalada precisa oferecer uma porta combo GPON/XGS-PON.
+A óptica instalada nessa porta precisa suportar os dois padrões.","TERACOM_TELEMATICA_S.A._DM987-1010_b0207f07_e335cb462c16.pdf, p. 2 | Wuhan_FiberHome_International_Technologies_Co._Lt_AN6000-15_3ec25258_e861010bf729.pdf, p. 2 | Wuhan_FiberHome_International_Technologies_Co._Lt_HG6145F3_13206e5c_75ebe0927443.pdf, p. 3"
+32,Datacom,DM986-416 AX27,Vou instalar uma Datacom DM986-416 AX27 numa DM4618. Qual modo PON se aplica e quais funções devo testar no perfil OMCI antes de entregar a internet?,"- Modo GPON
+- Aplicação do OMCI
+- Mapeamento do serviço
+- Banda provisionada","A DM986-416 AX27 deve operar em GPON na DM4618.
+O perfil OMCI deve ser aplicado à ONU registrada.
+O perfil OMCI deve mapear a VLAN de internet à interface prevista.
+O perfil de serviço deve aplicar a banda provisionada.","TERACOM_TELEMATICA_S.A._DM986-416_AX27_d840498a_bf1d81d12e1a.pdf, p. 2 | TERACOM_TELEMATICA_S.A._DM986-416_AX27_d840498a_bf1d81d12e1a.pdf, p. 5"
+33,Datacom,DM985-424 HW2,"Substituí uma Datacom DM985-424 HW2 na DM4618. A ONU registra, mas a WAN de voz não voltou. O que confiro no provisionamento das WANs antes de restaurar a configuração de fábrica?","- Perfil OMCI do novo serial
+- Criação da WAN de voz
+- VLAN e serviço de voz","O serial da ONU substituta deve receber o perfil OMCI de voz correto.
+O perfil deve criar a WAN de voz.
+A WAN de voz deve estar associada ao VID e ao serviço de voz da DM4618.","TERACOM_TELEMATICA_S.A._DM985-424_HW2_477160f8_4fea63dfb73d.pdf, p. 3 | TERACOM_TELEMATICA_S.A._DM985-424_HW2_477160f8_4fea63dfb73d.pdf, p. 6 | TERACOM_TELEMATICA_S.A._DM985-424_HW2_477160f8_4fea63dfb73d.pdf, p. 2"
+34,Datacom,DM986-416 AX27,O cliente da DM986-416 AX27 quer ampliar a cobertura sem trocar a ONU. Que papel EasyMesh a ONU pode assumir e o que devo verificar no nó adicional antes de parear?,"- Papel de controladora EasyMesh
+- Compatibilidade do agente
+- Backhaul","A DM986-416 AX27 pode atuar como controladora EasyMesh.
+O nó adicional deve atuar como agente EasyMesh compatível.
+O nó adicional deve aceitar o tipo de backhaul escolhido.","TERACOM_TELEMATICA_S.A._DM986-416_AX27_d840498a_bf1d81d12e1a.pdf, p. 4"
+35,Datacom,DM4618,"Ainda há vagas para ONUs no enlace da DM4618. Antes de acrescentar várias DM985-424 HW2 com dois serviços WAN, quais outros recursos por porta PON devo contabilizar no perfil?","- T-CONTs
+- Portas GEM
+- Banda comprometida","O dimensionamento por porta PON deve contabilizar os T-CONTs existentes e os novos.
+O dimensionamento deve contabilizar as portas GEM existentes e as novas.
+A banda comprometida deve caber na capacidade de alocação da porta PON.","TERACOM_TELEMATICA_S.A._DM4618_OLT_3c8fff67_79be09cdba99.pdf, p. 6 | TERACOM_TELEMATICA_S.A._DM985-424_HW2_477160f8_4fea63dfb73d.pdf, p. 2"
+36,Datacom,DM985-424 HW2,A DM985-424 HW2 ficará perto do POP e a DM4618 está equipada com SFP classe C++. Como verifico se a potência recebida pode ultrapassar o limite de sobrecarga da ONU?,"- Cálculo da potência Rx
+- Medição na entrada
+- Limite de sobrecarga","A potência Rx estimada é a potência de transmissão do SFP menos as perdas do enlace.
+A potência Rx pode ser confirmada com um medidor na entrada da ONU.
+Uma leitura acima de −8 dBm excede o limite de sobrecarga documentado da ONU.","TERACOM_TELEMATICA_S.A._DM985-424_HW2_477160f8_4fea63dfb73d.pdf, p. 3 | TERACOM_TELEMATICA_S.A._DM4618_OLT_3c8fff67_79be09cdba99.pdf, p. 7"
+37,Datacom,DM987-1010,Tenho uma Datacom DM987-1010 para ativar. A DM4618 tem uma porta GPON livre e a TP-Link DS-P8000-X2 aceita placa combo. Qual porta devo pedir à equipe do POP e por que preciso confirmar a placa instalada?,"- Porta XGS-PON
+- Capacidade da placa
+- Compatibilidade da óptica","A DM987-1010 precisa de uma porta XGS-PON, como uma porta combo compatível da DS-P8000-X2.
+A placa instalada deve oferecer XGS-PON na porta escolhida.
+O transceptor instalado deve suportar XGS-PON.","TP-LINK_Technologies_Co._Ltd._DS-P8000-X2_8e4f61c7_04b7751d667f.pdf, p. 1 | TERACOM_TELEMATICA_S.A._DM987-1010_b0207f07_e335cb462c16.pdf, p. 2 | TERACOM_TELEMATICA_S.A._DM4618_OLT_3c8fff67_79be09cdba99.pdf, p. 2"
+38,Datacom,DM987-1010,"Na DM987-1010, o cliente quer encerrar o PPPoE em um roteador próprio. Qual modo de operação devo solicitar e o que o perfil da OLT precisa entregar à porta Ethernet?","- Modo bridge
+- Entrega do serviço à porta Ethernet
+- Marcação da VLAN","A DM987-1010 deve operar em bridge.
+O perfil da OLT deve entregar o serviço de internet à porta Ethernet correspondente.
+A entrega na porta Ethernet deve preservar ou remover a tag conforme a ordem de serviço.","TERACOM_TELEMATICA_S.A._DM987-1010_b0207f07_e335cb462c16.pdf, p. 3 | TERACOM_TELEMATICA_S.A._DM987-1010_b0207f07_e335cb462c16.pdf, p. 4"
+39,V-SOL,V2804AX,Vou migrar a V-SOL V2804AX de uma V1600D4-DP para uma V1600G1-B. O que muda no gerenciamento da ONT entre OAM e OMCI e que serviços preciso reprovisionar?,"- OAM em EPON
+- OMCI em GPON
+- Reprovisionamento de VLAN, WAN e banda","Na V1600D4-DP, a V2804AX é gerenciada por OAM em EPON.
+Na V1600G1-B, a V2804AX é gerenciada por OMCI em GPON.
+Os perfis de VLAN dos serviços ativos devem ser reaplicados.
+A configuração bridge ou WAN roteada dos serviços ativos deve ser reprovisionada.
+O perfil de banda dos serviços ativos deve ser reaplicado.","Guangzhou_V-Solution_Telecommunication_Technology_V2804AX_877721a9_f92209ec174a.pdf, p. 2 | Guangzhou_V-Solution_Telecommunication_Technology_CO._Ltd_V1600D4-DP_2558c2bc_b7a9da9ba54d.pdf, p. 1 | Guangzhou_V-Solution_Telecommunication_Technology_V1600G1-B_d48dd8e2_a3f200690650.pdf, pp. 1, 2"
+40,V-SOL,V2804AX,"Recebi duas V-SOL V2804AX com variantes diferentes e o cliente quer ligar um computador a 2,5 GbE. O que confiro na variante e na identificação das portas antes de conectar?","- Identificação da variante
+- Presença e localização da porta de 2,5 GbE","A etiqueta identifica a variante que deve ser conferida na ficha de interfaces.
+A variante escolhida deve oferecer uma porta de 2,5 GbE.
+O computador deve ser conectado à porta identificada como 2,5 GbE.","Guangzhou_V-Solution_Telecommunication_Technology_V2804AX_877721a9_f92209ec174a.pdf, p. 2 | Guangzhou_V-Solution_Telecommunication_Technology_V2804AX_877721a9_f92209ec174a.pdf, p. 1"
+41,V-SOL,V2808-8GL-PSE,"A V-SOL V2808-8GL-PSE vai atender APs com VLANs de gestão e de clientes numa V1600G1-B. Como decido quais portas ficam em tag, transparente ou trunk e onde confiro o limite de VLANs no trunk?","- Modo tag
+- Modo transparente
+- Modo trunk
+- Limite no manual","O modo tag é usado quando a ONU precisa aplicar um VID específico na porta.
+O modo transparente é usado quando os quadros devem passar com a marcação recebida.
+O modo trunk é usado quando a porta precisa transportar várias VLANs.
+O manual da V2808-8GL-PSE documenta até oito VLANs no trunk.","Guangzhou_V-Solution_Telecommunication_Technology_CO._Ltd_V2808-8GL-PSE_7e219ca0_e5bb448dbe49.pdf, p. 2 | Guangzhou_V-Solution_Telecommunication_Technology_CO._Ltd_V1600G1-B_cb4ab98d_a3f200690650.pdf, p. 2"
+42,V-SOL,V2808-8GL-PSE,"Na V-SOL V2808-8GL-PSE ligada à V1600D4-DP, quatro câmeras ligaram e as demais reiniciam quando entra a iluminação infravermelha. O que verifico na fonte e no orçamento PoE antes de alterar a configuração da OLT?","- Especificação da fonte
+- Consumo de pico por porta
+- Orçamento PoE total","A fonte especificada para a unidade é de 48 V e 2,5 A.
+O consumo de cada câmera com o infravermelho ativo deve caber no limite de 30 W por porta.
+O consumo total no pico deve caber no orçamento PoE efetivo após considerar o consumo da ONU.","Guangzhou_V-Solution_Telecommunication_Technology_CO._Ltd_V2808-8GL-PSE_7e219ca0_e5bb448dbe49.pdf, p. 1 | Guangzhou_V-Solution_Telecommunication_Technology_CO._Ltd_V2808-8GL-PSE_7e219ca0_e5bb448dbe49.pdf, p. 2"
+43,Lightera,LW510-40BP,Vou instalar a ONU industrial LW510-40BP numa OLT Lightera 3516. Onde confirmo a combinação documentada e quais recursos de gerenciamento preciso testar antes de liberar a instalação?,"- Lista de compatibilidade
+- Registro GPON
+- Comunicação OMCI
+- Aplicação das VLANs","A combinação deve ser confirmada na lista de compatibilidade da LW510-40BP ou da OLT 3516.
+O registro GPON da ONU deve ser testado.
+A comunicação OMCI deve permitir ler e aplicar configurações.
+O provisionamento deve aplicar as VLANs às portas de serviço previstas.","LIGHTERA_INDUSTRIAL_BRASIL_LTDA_LW510-40BP_d01df21a_d3084915528c.pdf, p. 2 | LIGHTERA_LATAM_S.A._3516_71aa80c8_ab74a49536d7.pdf, p. 2"
+44,Lightera,LW510-40BP,"Na Lightera 3508, a LW510-40BP precisa entregar uma VLAN de câmeras sem tag e manter as tags no cabo para um switch. Como separo o perfil das duas portas da ONU e o que verifico na OLT?","- Porta de câmera sem tag
+- Porta de switch em trunk
+- Entrega dos VIDs pela OLT","A porta da câmera deve entregar o VID de câmeras sem tag.
+A porta para o switch deve transportar as VLANs necessárias com tag em trunk.
+A OLT 3508 deve associar o serviço à ONU e entregar os VIDs conforme o perfil.","LIGHTERA_INDUSTRIAL_BRASIL_LTDA_LW510-40BP_d01df21a_d3084915528c.pdf, p. 3 | LIGHTERA_LATAM_S.A._3508_ab08e8d5_7beb2f0c02b9.pdf, p. 2"
+45,Lightera,3508,Configurei proteção GPON na Lightera 3508 para uma LW510-40BP. Como testo a passagem para a porta de reserva e quais serviços preciso conferir depois da comutação?,"- Perda controlada do enlace ativo
+- Comutação para a reserva
+- Validação de VLANs e tráfego","O teste deve simular a perda do enlace ativo de forma controlada.
+A OLT deve comutar para a porta de reserva.
+Após a comutação, as VLANs dos serviços devem voltar a funcionar.
+Após a comutação, o tráfego das câmeras e do switch deve ser validado.","LIGHTERA_LATAM_S.A._LW510-40BP_93262a0f_223b9931b45c.pdf, p. 2 | LIGHTERA_LATAM_S.A._3508_ab08e8d5_7beb2f0c02b9.pdf, p. 2"
+46,xSirius,XSI-G410-W6,O LED PON da xSirius XSI-G410-W6 fica piscando e o LOS não indica perda de sinal. Como o manual descreve esse estado e o que devo pedir para a equipe da OLT conferir?,"- Registro em andamento
+- Descoberta na porta GPON
+- Cadastro e autenticação
+- Perfil aplicado","O LED PON piscando indica registro em andamento.
+A equipe da OLT deve verificar se descobriu a ONT na porta GPON esperada.
+O identificador e a autenticação cadastrados devem corresponder aos da ONT.
+O perfil de serviço deve estar aplicado à ONT.","FIBERX_TELECOM_S.A._XSI-G410-W6_0bcd80e6_1eab0a923bc6.pdf, p. 12 | FIBERX_TELECOM_S.A._XSI-G410-W6_0bcd80e6_1eab0a923bc6.pdf, p. 73"
+47,xSirius,XSI-G410-W6,Já tenho uma xSirius XSI-G410-W6 funcionando e vou acrescentar um nó EasyMesh em outro pavimento. Quais métodos de pareamento o manual prevê e como confirmo que o nó entrou na rede existente?,"- Pareamento por Ethernet
+- Pareamento por WPS
+- Confirmação do agente","O manual prevê pareamento por Ethernet na LAN da XSI-G410-W6.
+O manual prevê pareamento sem fio por WPS.
+A entrada na rede pode ser confirmada pela presença do nó como agente na interface da ONT.","FIBERX_TELECOM_S.A._XSI-G410-W6_0bcd80e6_1eab0a923bc6.pdf, pp. 26, 27, 48"
+48,Ubiquiti,UF-LOCO,A Ubiquiti UF-LOCO será instalada sem tomada perto da ONU e os LEDs de sinal alternam indicação de falta de autorização. O que verifico sobre a alimentação PoE e o que encaminho para a equipe que gerencia a OLT?,"- PoE passivo de 24 V
+- Porta e serial para o NOC
+- Indicação dos LEDs","A UF-LOCO deve receber PoE passivo compatível de 24 V.
+A equipe da OLT deve receber a porta PON e o número de série da ONU.
+O padrão alternado dos LEDs deve ser relatado à equipe da OLT para revisão da autorização.","Ubiquiti_Inc._UF-LOCO_a5f8f7e6_c9b9b44b8595.pdf, pp. 3, 4, 5, 15"
+49,TP-Link,EAP625GP-Wall,"Num hotel com a TP-Link DS-P7001-01, quero alimentar um telefone IP pela saída PoE do EAP625GP-Wall. Qual padrão e limite de potência confiro no AP e como separo esse teste do registro GPON na OLT?","- Padrão 802.3af
+- Limite de 15 W
+- Teste PoE local
+- Verificação separada do GPON","A saída PoE do EAP625GP-Wall usa 802.3af.
+O limite documentado da saída PoE é de 15 W.
+A alimentação do telefone deve ser verificada na porta PoE local.
+O registro GPON do EAP625GP-Wall deve ser verificado separadamente na DS-P7001-01.","TP-LINK_Technologies_Co._Ltd._EAP625GP-Wall_d3f0553d_c4fa6834d6cc.pdf, p. 4 | TP-LINK_Technologies_Co._Ltd._DS-P7001-01_d77c0738_87c25537045a.pdf, p. 1 | TP-LINK_Technologies_Co._Ltd._EAP625GP-Wall_d3f0553d_c4fa6834d6cc.pdf, p. 6"
+50,TP-Link,XC220-G3v,"Vou preparar a DS-P7001-08 para instalar um XC220-G3v num cliente com internet e voz. O que preciso confirmar sobre o módulo da porta PON, o registro OMCI e a entrega da VLAN de voz antes da visita?","- Classe óptica do módulo
+- Autenticação
+- Perfil OMCI
+- Entrega da VLAN de voz","O módulo GPON deve ter a classe óptica adequada ao enlace.
+O XC220-G3v deve ter um método de autenticação compatível com a porta PON.
+O perfil OMCI deve ser compatível com o XC220-G3v.
+O serviço deve entregar a VLAN de voz à WAN de voz.","TP-LINK_Technologies_Co._Ltd._XC220-G3v_bf461138_1d27860539e7.pdf, p. 3 | TP-LINK_Technologies_Co._Ltd._DS-P7001-08_21e51d53_063bb6eece05.pdf, p. 2"
